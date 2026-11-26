@@ -16,14 +16,32 @@ const blogFiles = readdirSync(blogDir).filter(f => f.endsWith('.astro') && f !==
 const posts = blogFiles.map(fname => {
   const slug = fname.replace('.astro', '');
   const content = readFileSync(join(blogDir, fname), 'utf-8');
-  const fmMatch = content.match(/^---\n(.*?)\n---/s);
+  // Tolerate leading blank lines/whitespace before the frontmatter fence —
+  // a strict /^---\n/ match silently DROPPED any article with a stray newline
+  // at the top of the file (e.g. amazon-kindle-covers-avif-format-2026.astro).
+  const fmMatch = content.match(/^\s*---\r?\n(.*?)\r?\n---/s);
   if (!fmMatch) return null;
   const fm = fmMatch[1];
   // Support YAML-style (`title: "..."`), const double-quoted (`const title = "..."`),
   // and const single-quoted (`const title = '...'`) frontmatter
   const titleM = fm.match(/title:\s*"([^"]+)"/) || fm.match(/const title\s*=\s*"([^"]+)"/) || fm.match(/const title\s*=\s*'([^']+)'/);
   const descM = fm.match(/description:\s*"([^"]+)"/) || fm.match(/const description\s*=\s*"([^"]+)"/) || fm.match(/const description\s*=\s*'([^']+)'/);
-  const dateM = fm.match(/datePublished:\s*"([^"]+)"/) || fm.match(/const pubDate\s*=\s*"([^"]+)"/) || fm.match(/const pubDate\s*=\s*'([^']+)'/);
+  // Date fallback chain. Articles in this repo declare the publish date in
+  // FOUR different places; reading only the frontmatter made 17+ recent
+  // articles fall back to a fake 2026-05-23 and sort to the bottom of the index.
+  //   1. frontmatter  datePublished: "..."
+  //   2. frontmatter  const pubDate = "..."
+  //   3. Layout attr  datePublished="..."
+  //   4. <meta itemprop="datePublished" content="...">
+  //   5. <time datetime="...">
+  const dateM =
+    fm.match(/datePublished:\s*"([^"]+)"/) ||
+    fm.match(/const pubDate\s*=\s*"([^"]+)"/) ||
+    fm.match(/const pubDate\s*=\s*'([^']+)'/) ||
+    content.match(/datePublished="(\d{4}-\d{2}-\d{2})"/) ||
+    content.match(/itemprop="datePublished"\s+content="(\d{4}-\d{2}-\d{2})"/) ||
+    content.match(/itemprop="datePublished"\s+content='(\d{4}-\d{2}-\d{2})'/) ||
+    content.match(/<time[^>]+datetime="(\d{4}-\d{2}-\d{2})"/);
   return {
     slug,
     title: titleM ? titleM[1] : slug,

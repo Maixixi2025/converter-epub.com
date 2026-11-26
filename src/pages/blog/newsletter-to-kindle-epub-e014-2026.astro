@@ -1,0 +1,307 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = 'newsletter-to-kindle-epub-e014-2026';
+const title = 'Newsletter to Kindle: Inside the EPUB and the E014 Fix';
+const description = 'We unzipped the EPUB a daily service emails your Kindle: 94% cover image, 2.3 KB of text. Plus the E014 fix and what each option costs.';
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished="2026-11-26">
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-11-26" />
+      <div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+        <meta itemprop="name" content="Jason Mai" />
+      </div>
+
+      <h1>Newsletter to Kindle: Inside the EPUB and the E014 Fix</h1>
+      <p class="meta"><time datetime="2026-11-26">Published November 26, 2026</time></p>
+
+      <p>There is a service called <a href="https://newsstand.email">Newsstand</a> that takes the newsletters in your inbox and emails your Kindle one tidy book every morning — a contents page, then a chapter per issue, with the publications you marked "Must read" first. It is one of a growing number of services doing exactly this. There is also a cluster of older, better-known ways to get a newsletter onto a Kindle, and a specific Amazon error code that stops all of them dead on arrival.</p>
+
+      <p>This article is built on a file, not a press release. Newsstand publishes a <a href="https://newsstand.email/sample-edition">free sample edition as a real EPUB</a>, so we downloaded it, unpacked the ZIP, read the package document, and measured what is actually inside. Then we did the same for the alternatives and checked which of them are still running. What follows is what the file says, what the competitors charge, and how to clear Amazon's E014 error.</p>
+
+      <h2>What the daily EPUB actually contains</h2>
+
+      <p>The sample edition is <strong>108,998 bytes</strong> on the wire. That is the number most people will see when a Kindle downloads it, and it is misleading on its own, because 94.4% of it is a single PNG.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Part of the file</th>
+            <th>Size</th>
+            <th>Share of the archive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>OEBPS/cover.png</code> (1000&times;1600, 8-bit RGBA)</td>
+            <td>102,872 bytes</td>
+            <td>94.4%</td>
+          </tr>
+          <tr>
+            <td>All seven XHTML content documents</td>
+            <td>3,132 bytes (5,500 uncompressed)</td>
+            <td>2.9%</td>
+          </tr>
+          <tr>
+            <td>Package document, NCX, stylesheet, container, mimetype</td>
+            <td>1,562 bytes</td>
+            <td>1.4%</td>
+          </tr>
+          <tr>
+            <td>ZIP headers and directory entries</td>
+            <td>1,432 bytes</td>
+            <td>1.3%</td>
+          </tr>
+          <tr>
+            <td><strong>Total visible text, all documents</strong></td>
+            <td><strong>2,295 bytes (447 words)</strong></td>
+            <td><strong>2.1%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Read that bottom row carefully. Three issues of newsletter, complete with a contents page and a cover, are <strong>447 words of text</strong>. The sample is deliberately small, but the ratio is structural: a text-only EPUB compresses extremely well — the seven XHTML files total 5,500 bytes before compression and 3,132 bytes after, roughly a 43% saving. A daily edition with twenty newsletters will be larger, but it will still be measured in tens of kilobytes of text, not megabytes.</p>
+
+      <p>The practical consequence is that a newsletter edition is cheap to download over a Kindle's Wi-Fi, cheap to store, and fast to open. It is also why the cover matters more than it seems: the cover is 102,872 of the 108,998 bytes. On a device where the book appears in your library as a list, the cover image is the entire visual identity of the thing, and it is the only part of the file that is not text.</p>
+
+      <h2>The package document is clean EPUB 3</h2>
+
+      <p>The <code>OEBPS/content.opf</code> package document is worth reading in full, because it shows exactly what a service-generated EPUB looks like when it is built correctly. Here is the complete metadata block from the sample:</p>
+
+      <pre><code>&lt;package xmlns="http://www.idpf.org/2007/opf" version="3.0"
+         unique-identifier="bookid" xml:lang="en"&gt;
+  &lt;metadata xmlns:dc="http://purl.org/dc/elements/1.1/"&gt;
+    &lt;dc:identifier id="bookid"&gt;urn:uuid:5e1d7c2a-...&lt;/dc:identifier&gt;
+    &lt;dc:title&gt;Newsstand: Sample Edition&lt;/dc:title&gt;
+    &lt;dc:creator&gt;Newsstand&lt;/dc:creator&gt;
+    &lt;dc:language&gt;en&lt;/dc:language&gt;
+    &lt;dc:date&gt;2026-11-11T06:00:00Z&lt;/dc:date&gt;
+    &lt;meta property="dcterms:modified"&gt;2026-11-11T06:00:00Z&lt;/meta&gt;
+    &lt;meta property="rendition:spread"&gt;none&lt;/meta&gt;
+    &lt;meta name="cover" content="cover-image"/&gt;
+  &lt;/metadata&gt;</code></pre>
+
+      <p>Four details here are worth copying if you build this yourself, and each one is a decision that has bitten publishers before:</p>
+
+      <ul>
+        <li><strong><code>dcterms:modified</code> is set to the same instant as <code>dc:date</code></strong> — <code>2026-11-11T06:00:00Z</code>, which is 6:00 AM, the hour the edition is scheduled to arrive. The modification timestamp tracks the delivery slot, not the build time. A service that reuses one template file for every edition would otherwise ship a stale <code>dcterms:modified</code> on every book, which is how readers end up with a library where nothing is ever "recently modified".</li>
+        <li><strong><code>rendition:spread</code> is set to <code>none</code></strong>, so the edition lays out as a single column. For a daily digest on a Kindle — or any e-paper screen — this is the right default, because a two-column spread is unreadable at e-ink resolutions and in landscape.</li>
+        <li><strong>The cover is declared twice</strong>: once as <code>properties="cover-image"</code> on the PNG manifest item, and once as <code>&lt;meta name="cover" content="cover-image"/&gt;</code>. The first is the EPUB 3 way, the second is the EPUB 2 compatibility convention. Declaring only the legacy <code>meta</code> element is the single most common reason a cover fails to show up on a specific reader.</li>
+        <li><strong>The spine puts the cover first</strong>, then the title page, then the issues, then a closing page. The order is <code>cover</code>, <code>title</code>, <code>issue-1</code>, <code>issue-2</code>, <code>issue-3</code>, <code>end</code>.</li>
+      </ul>
+
+      <p>The navigation document is a two-level EPUB 3 <code>nav</code> with an <code>epub:type="toc"</code> element, and it uses <code>&lt;span&gt;</code> rather than <code>&lt;a&gt;</code> for the three publication groupings — "The Morning Brief", "Field Notes", "The Long Read" — with the actual issue titles nested one level deeper as links. That is a deliberate choice with a real consequence: the grouping headings are not clickable, so a reader cannot jump straight to a publication section and must step through its issues individually. For a three-issue sample that is irrelevant. For a twenty-issue morning edition it is a usability decision with a cost.</p>
+
+      <p>There is also a legacy <code>OEBPS/toc.ncx</code> alongside the EPUB 3 navigation, and the spine still declares <code>toc="ncx"</code>.</p>
+
+      <h2>We validated the file with a real EPUB validator</h2>
+
+      <p>It is easy to assume a downloaded EPUB is well-formed. We did not assume it. We ran the sample through <a href="https://github.com/veripublica/epubveri">epubveri</a> 0.50.0, the pure-Rust validator that ships as a plugin inside <a href="/blog/sigil-2-8-5-css-parser-avif-jxl-cover-fix-2026/">Sigil</a> and Calibre, and the result was clean:</p>
+
+      <pre><code>$ epubveri -i newsstand-sample.epub
+— 0 error(s), 0 warning(s): VALID</code></pre>
+
+      <p>Turning on usage-level reporting surfaces three informational notices, all of them about the package leaning on EPUB 2-era constructs:</p>
+
+      <ul>
+        <li><code>OEBPS/content.opf</code> line 10 — "usage of the <code>rendition:spread</code> property is outdated"</li>
+        <li><code>OEBPS/content.opf</code> line 11 — "usage of the OPF 2 <code>meta</code> element is outdated"</li>
+        <li><code>OEBPS/toc.ncx</code> — "usage of OPF 2 NCX navigation is outdated"</li>
+      </ul>
+
+      <p>None of these are errors. The <code>rendition:spread</code> property and the legacy <code>meta</code> cover declaration are both still meaningful for compatibility, and the NCX is deliberately retained for older Kindle firmware. The file is valid EPUB 3, and it validates as such — that is the actual finding, and it is worth stating because "it is an EPUB" is a claim most services make and very few bother to check.</p>
+
+      <p>For context on what a valid EPUB looks like when it is assembled by hand rather than by a service, our <a href="/blog/epub-3-4-encryption-encryptedkey-optional-2026/">EPUB 3.4 encryption article</a> walks through a spec change in the same package-document area, and the <a href="/blog/kobo-firmware-4-42-epub-checker-2026/">EPUB validation tools guide</a> covers what EPUBCheck catches that other checkers do not.</p>
+
+      <h2>The E014 error: why nothing arrives</h2>
+
+      <p>Every Kindle has an email address ending in <code>@kindle.com</code>, and Amazon will only deliver documents to it from addresses on your <strong>Approved Personal Document E-mail List</strong>. Anything else is refused, and the sender gets an automated email from Amazon reporting error <strong>E014</strong>. The typical message is "Your document could not be sent. The email address you are sending from is not on the list of approved email addresses for your Amazon account."</p>
+
+      <p>This is the single most common reason "newsletter to Kindle" setups appear to do nothing at all. The service sends perfectly, Amazon receives it, and Amazon drops it on the floor because the sender was never approved. Nothing shows up in the library and no error is shown on the device.</p>
+
+      <p>The fix takes about two minutes, on a computer:</p>
+
+      <ol>
+        <li>Open Amazon's <a href="https://www.amazon.com/myk">Manage Your Content and Devices</a> page, signed in with the account the Kindle is registered to. Outside the US, use your own store's equivalent — <code>amazon.co.uk/myk</code>, <code>amazon.de/myk</code>, <code>amazon.co.jp/myk</code> and so on.</li>
+        <li>Choose <strong>Preferences</strong>, then <strong>Personal Document Settings</strong>.</li>
+        <li>Under <strong>Approved Personal Document E-mail List</strong>, choose <strong>Add a new approved e-mail address</strong> and enter the service's sending address. For Newsstand that address is <code>delivery@newsstand.email</code>. For Instapaper, Inkbox and most others it is a <code>send@</code> or <code>delivery@</code> address on their own domain — the service tells you which one on its setup page.</li>
+        <li>Send the service's test edition, which arrives within minutes, and type in the code printed on its first page. The code proves the approval worked before the first real edition.</li>
+      </ol>
+
+      <p>Two things people get wrong here. Addresses are matched <strong>exactly</strong>, so a typo or a trailing space produces the same E014 with a different cause. And if your Kindle is registered to a different Amazon account than the one you are logged into, the approval you add will not apply — you have to add it on the account the device is registered to, in the right country store.</p>
+
+      <p>Our earlier guide to <a href="/blog/send-epub-to-kindle/">sending EPUB files to a Kindle</a> covers the same approval list from the sending side, and the <a href="/blog/kindle-plus-epub-send-files-2026/">Kindle+ article</a> covers what changed when Amazon rebranded Kindle Unlimited.</p>
+
+      <h2>Eleven ways to get a newsletter onto a Kindle</h2>
+
+      <p>Newsstand publishes <a href="https://newsstand.email/guides/newsletters-on-kindle-compared">a comparison of eleven methods</a>, checked in November 2026. We verified each service independently, and the table below is our own — prices are from each vendor's own pricing page as of November 26, 2026.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>What reaches the Kindle</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Forwarding by hand</td>
+            <td>One email per newsletter, converted by Amazon</td>
+            <td>Free</td>
+          </tr>
+          <tr>
+            <td>Newsstand</td>
+            <td>One book every morning; contents page, chapter per issue, read-state sync</td>
+            <td>14 days free, then $24/yr</td>
+          </tr>
+          <tr>
+            <td>Instapaper</td>
+            <td>Digest of saved articles; native EPUB export too</td>
+            <td>Kindle sending needs Premium ($5.99/mo)</td>
+          </tr>
+          <tr>
+            <td>Readwise Reader</td>
+            <td>Daily or weekly digest of your Library</td>
+            <td>$9.99/mo billed yearly, 30-day trial</td>
+          </tr>
+          <tr>
+            <td>Inkwell</td>
+            <td>EPUB per Substack post, or a morning digest</td>
+            <td>Free tier: 1 Substack, 5 sends/mo. Pro $4/mo</td>
+          </tr>
+          <tr>
+            <td>Fireside Folio</td>
+            <td>One EPUB edition every morning from 160+ blogs and news sites</td>
+            <td>Free</td>
+          </tr>
+          <tr>
+            <td>KTool</td>
+            <td>Single articles, or a daily magazine</td>
+            <td>Basic $4.99/mo; Premium $6.99/mo</td>
+          </tr>
+          <tr>
+            <td>Readbetter</td>
+            <td>Each newsletter formatted for the Kindle</td>
+            <td>Free tier 3/mo; Plus $59.88/yr; Unlimited $83.88/yr</td>
+          </tr>
+          <tr>
+            <td>Calibre + RSS recipe</td>
+            <td>An ebook on a schedule, emailed while your computer is on</td>
+            <td>Free, open source</td>
+          </tr>
+          <tr>
+            <td>Kill the Newsletter + KOReader</td>
+            <td>Issues fetched on the device by KOReader's News downloader plugin</td>
+            <td>Free, open source</td>
+          </tr>
+          <tr>
+            <td>DriftReader</td>
+            <td>Daily or weekly digest with AI summaries</td>
+            <td>Listed as 10 newsletters/mo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Two entries in that table need a caveat, and both caveats came out of our own verification rather than from the vendor pages.</p>
+
+      <p><strong>DriftReader's domain does not resolve.</strong> Newsstand's comparison guide names <code>driftreader.com</code> as one of the eleven methods. That hostname returns NXDOMAIN from every public resolver we tried — Cloudflare, Google and Tencent's DoH all agree, and a direct HTTP request fails with "Name or service not known". Its listing pages on BetaList, Peerlist, Microlaunch and VibeCrowd all still exist and describe the product in detail, so the service appears to have shut down or changed domain rather than to have been abandoned mid-flight. The same guide names <code>inkwellreader.com</code>, <code>readbetter.app</code> and <code>killthenewsletters.com</code>, and those three do not resolve either — but in each case the real service is alive under a different domain: Inkwell at <code>readinkwell.app</code>, Readbetter at <code>readbetter.io</code>, and Kill the Newsletter at <code>kill-the-newsletter.com</code>. Both of the Readbetter domains are live and are different products, so a name alone does not identify one.</p>
+
+      <p><strong>The comparison guide contains no outbound links at all.</strong> All nine anchors on that page point at Newsstand's own pages. The eleven services it describes in detail are named in prose but not linked, so the page cannot be used to reach a competitor or to check a claim against a vendor's own site. We went to each vendor's site ourselves for the prices above. That is worth knowing if you are planning to rely on a vendor's comparison of its competitors.</p>
+
+      <h2>What it actually costs to read your inbox on paper</h2>
+
+      <p>Strip the pricing pages down to the question a reader is really asking: how much does it cost to have your newsletters arrive as a book every morning, and what do you get for it?</p>
+
+      <p>The free options are genuinely good. <a href="https://firesidefolio.com/">Fireside Folio</a> gathers 160-odd blogs and news sites into one free edition every morning, and covers reMarkable, PocketBook, Kobo and Boox as well as the Kindle. Its own site does not advertise newsletter delivery — that is a claim from Newsstand's comparison guide, and worth verifying yourself if a newsletter feed is the part you actually need. <a href="https://kill-the-newsletter.com/">Kill the Newsletter</a> turns any newsletter into an RSS feed that KOReader can pull down on the device itself, so nothing touches a server you do not control. Calibre plus an RSS recipe does the same thing with a local schedule, at the cost of leaving your computer on. If your only requirement is "my newsletters arrive as an EPUB", all three do it without a subscription.</p>
+
+      <p>Newsstand's paid plan is $24 a year, with the first 100 subscribers on a founding price of $8 a year. Its free tier is the part that is easy to misread: the full Kindle edition of every newsletter is free for 14 days from your first edition, after which the free plan's daily edition carries only the publications you marked "Must read", capped at 5 issues per edition. The EPUB download, KOReader sync and PocketBook delivery are free indefinitely. The paid plan adds 90 days of issue retention instead of 30, unlimited saved issues, and "Send now" for the full edition on demand.</p>
+
+      <p>Instapaper is the one to watch if you already save articles, because its Kindle sending moved behind Premium in February 2026 — $5.99/month or $59.99/year. Instapaper's own <a href="https://instapaper.com/premium">premium feature table</a> lists "Kindle integration" as a Premium-only row, and does not mention EPUB export at all; our <a href="/blog/instapaper-epub-export-2026/">Instapaper EPUB guide</a> covers the export side separately.</p>
+
+      <p>KTool is priced per month ($4.99 Basic, $6.99 Premium) with a lifetime option, and it is the most flexible of the paid tools because it is not newsletter-specific — it sends web articles, Hacker News threads, RSS feeds and documents up to 20 MB, and its Premium tier bundles articles into themed magazines. If you want one tool for all of it rather than a daily newspaper, that is the argument for it.</p>
+
+      <h2>If you would rather not use a service at all</h2>
+
+      <p>Everything above assumes someone else's server sees your newsletters. Two first-party alternatives avoid that, and both are worth the setup if you are the type who cares about that.</p>
+
+      <p><strong>Calibre + a custom RSS recipe.</strong> Our <a href="/blog/read-news-on-ereader-2026/">guide to reading news on an e-reader</a> covers the recipe editor, but the short version: Calibre ships a Fetch News feature with built-in recipes for dozens of sites, and the custom recipe option lets you point at any RSS or Atom feed. The result is a single EPUB built on a schedule and emailed to your Kindle while your computer is on. The Calibre content server can do the same thing over your network instead — our <a href="/blog/calibre-content-server-self-host-2026/">self-hosting guide</a> covers that path.</p>
+
+      <p><strong>Kill the Newsletter + KOReader.</strong> The newsletter is converted to an Atom feed — <a href="https://kill-the-newsletter.com/">Kill the Newsletter</a> gives you an address and a feed, and everything sent to that address becomes an entry — and KOReader's "News downloader" plugin pulls the entries onto the device one at a time. Nothing is fetched from a server you did not choose, and because the issues are separate documents rather than one morning book, what you finish is naturally what you have read. KOReader also runs on jailbroken Kindles, which we cover in the <a href="/blog/kindle-jailbreak-koreader-epub-2026/">Kindle jailbreak guide</a>.</p>
+
+      <p>Both approaches produce EPUBs you can open in any reader, including the ones on this site. If your source material is a set of HTML documents rather than newsletters, our <a href="/blog/best-free-epub-converters/">free EPUB converter comparison</a> covers the desktop, browser and command-line options, and the <a href="/blog/calibre-cli-batch-conversion/">Calibre CLI batch guide</a> covers automating the conversion once you have chosen a tool. The <a href="/blog/epub-converter-privacy/">privacy guide</a> explains why browser-side conversion keeps your documents off someone's server — the same argument that makes the Calibre route appealing.</p>
+
+      <h2>How to check any EPUB you have been sent</h2>
+
+      <p>You do not need a validator to answer the obvious questions. An EPUB is a ZIP file, so you can unzip it and look. If you want to be certain rather than reasonably confident, epubveri is a single static binary with no Java runtime — it ran on the sample edition without complaint and gives you the same verdict EPUBCheck would, in a fraction of the time.</p>
+
+      <p>Concretely, for any EPUB that arrives in your Kindle library:</p>
+
+      <ol>
+        <li>Check <code>META-INF/container.xml</code> to find the package document, then confirm the <code>version</code> attribute on the root <code>package</code> element — <code>3.0</code> for EPUB 3.</li>
+        <li>Check that the <code>mimetype</code> file is the first entry in the archive and is stored uncompressed. Its content must be exactly <code>application/epub+zip</code>, with no trailing newline. A file that has been re-zipped with the wrong settings can open on one reader and fail on another for no visible reason.</li>
+        <li>Look for a <code>nav</code> property on a manifest item. That is the EPUB 3 navigation document; its absence is how a book ends up with no table of contents on a Kindle.</li>
+        <li>Check the cover: the manifest item should carry <code>properties="cover-image"</code>, and the metadata should carry the legacy <code>&lt;meta name="cover" content="..."/&gt;</code> as well.</li>
+        <li>Run a validator before you publish anything you built yourself.</li>
+      </ol>
+
+      <p>That last step is the one people skip, and the <a href="/blog/sigil-2-8-5-css-parser-avif-jxl-cover-fix-2026/">Sigil 2.8.6 release</a> is a good illustration of why. That release exists because Sigil 2.8.5 could corrupt an EPUB 3 package document when the cover image was replaced — a bug in an editor used by publishers who had no reason to expect their own tooling to break a file. Validators exist precisely to catch that class of damage before it ships.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is error E014 on a Kindle?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>E014 is Amazon's refusal code for a document sent to your <code>@kindle.com</code> address from an email address that is not on your Approved Personal Document E-mail List. Amazon receives the file, drops it, and emails the sender that the document could not be delivered. Nothing appears on the device. Fix it in Amazon's Manage Your Content and Devices page under Preferences &rarr; Personal Document Settings, and add the exact sending address — a typo or a trailing space reproduces the same error.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Is the EPUB a newsletter service sends to your Kindle a valid EPUB?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>The one we tested is. Newsstand publishes a free sample edition as a real EPUB, and we ran it through epubveri 0.50.0: zero errors, zero warnings, valid. Three usage notices flag the deliberate use of EPUB 2-era constructs — the <code>rendition:spread</code> property, the legacy <code>meta</code> cover element and the NCX navigation file — which are retained for compatibility with older readers and are not defects. We cannot speak for services that do not publish a sample file.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">How large is a daily newsletter EPUB?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Small. The sample edition we unpacked was 108,998 bytes, but 102,872 of those were the cover PNG — 94.4%. All of the text in the file was 2,295 bytes, 447 words across three issues. Text compresses well inside a ZIP, so even a twenty-issue morning edition should land in the tens of kilobytes of text plus a cover image. That is why daily editions download quickly over e-reader Wi-Fi and cost almost nothing to store.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Which newsletter-to-Kindle service is cheapest?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>The free ones. Fireside Folio publishes a free EPUB edition every morning with images, and Kill the Newsletter plus KOReader keeps the whole pipeline on your own device — the newsletter becomes an RSS feed that KOReader's News Downloader pulls directly, with no third-party server involved. Calibre with a custom RSS recipe does the same with a local schedule, if you are willing to leave your computer on. Paid tiers buy convenience rather than format: Newsstand is $24 a year, Instapaper's Kindle sending requires Premium at $5.99 a month, and KTool runs from $4.99 a month.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can I read newsletters on a Kobo or PocketBook instead of a Kindle?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes, and the format is the same EPUB. Kobo has no email-to-device address, so you download the edition as an EPUB or Kobo's KEPUB variant, or use KOReader's sync if the device runs KOReader. PocketBook readers do have their own <code>@pbsync.com</code> address, which behaves like a Kindle address. Several of the services also offer a dedicated e-ink theme — black text on white, no images, no animation — that works in any browser-based e-reader, including Boox and Bigme.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Does a newsletter service need access to my email inbox?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Not if you set it up correctly. The pattern is a forwarding address: you sign in, get a private address, and create a Gmail filter or an Outlook or iCloud rule that forwards newsletters to it. The service sees only what you forward to it, never your mailbox or your password. The forwarding rules worth knowing are a filter that catches everything from a platform such as Substack, beehiiv or Buttondown, a filter for a list of senders, and a catch-all that matches anything with an unsubscribe link. If a service asks for Gmail OAuth access to read your mail directly, that is a different and much broader arrangement than forwarding.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>
