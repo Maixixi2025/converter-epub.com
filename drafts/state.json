@@ -2725,12 +2725,27 @@
       "build_verified": true,
       "build_pages_added": 1,
       "build_exit_code": 0
+    },
+    {
+      "slug": "neural-networks-and-deep-learning-epub-takedown-2026",
+      "date": "2026-11-28",
+      "type": "daily-article",
+      "title_en": "Neural Networks and Deep Learning: The EPUB That Survived",
+      "en_file": "src/pages/blog/neural-networks-and-deep-learning-epub-takedown-2026.astro",
+      "en_url": "https://converter-epub.com/blog/neural-networks-and-deep-learning-epub-takedown-2026/",
+      "status": "published",
+      "published_at": "2026-11-28T13:22:18+08:00",
+      "deployed_url_en": "https://converter-epub.com/blog/neural-networks-and-deep-learning-epub-takedown-2026/",
+      "build_verified": true,
+      "build_pages_added": 1,
+      "build_exit_code": 0
     }
   ],
   "drafts": [],
   "current_topic_index": 0,
-  "last_run": "2026-11-12",
+  "last_run": "2026-11-28",
   "recent_topics": [
+    "neural-networks-and-deep-learning-epub-takedown-2026",
     "sigil-2-8-5-css-parser-avif-jxl-cover-fix-2026",
     "kobo-2026-book-report-niche-reading-trends",
     "pocketbook-inkpad-eo-2-color-eink-note-specs-2026",
@@ -2739,13 +2754,10 @@
     "kindle-ask-this-book-ai-ereader-2026",
     "kindle-plus-epub-send-files-2026",
     "kindle-unlimited-to-kindle-plus-2026",
-    "readwise-books-ebook-platform-epub-2026",
-    "calibre-9-17-jpeg-xl-faster-conversion-2026",
-    "onyx-boox-picco-crosspoint-firmware-2026",
-    "amazon-kindle-covers-avif-format-2026"
+    "readwise-books-ebook-platform-epub-2026"
   ],
-  "last_publish": "2026-11-12",
-  "publish_notes": "2026-11-12: Published Sigil 2.8.5/2.8.6 article (#103) — Lexbor CSS parser rewrite, AVIF/JXL image support w/ JXL preview polyfill, EPUB 3.4 spec alignment, and the 2.8.6 emergency fix for the EPUB 3 cover-image OPF corruption bug. Verified live: title 59c, desc 139c, 5 FAQ blocks, sitemap 125 URLs.",
-  "published_count": 104,
-  "last_publish_slug": "sigil-2-8-5-css-parser-avif-jxl-cover-fix-2026"
+  "last_publish": "2026-11-28",
+  "publish_notes": "2026-11-12: Published Sigil 2.8.5/2.8.6 article (#103) — Lexbor CSS parser rewrite, AVIF/JXL image support w/ JXL preview polyfill, EPUB 3.4 spec alignment, and the 2.8.6 emergency fix for the EPUB 3 cover-image OPF corruption bug. Verified live: title 59c, desc 139c, 5 FAQ blocks, sitemap 125 URLs.\n\n2026-11-28: Published 'Neural Networks and Deep Learning: The EPUB That Survived' (nielsen-neural-networks-book-takedown-2026). Built on artifacts: the surviving fan-mirror EPUB validated with epubveri 0.50.0 -> 33 errors / 1 warning (INVALID), 27 broken figure refs in ch006, empty dc:date; author's code repo emptied at commit d50f22aa6 but recoverable at 72db53d7; text still available via Fermat's Library (6 chapters, Markdown+PDF) and the LaTeX source. Build 131 pages, sitemap 129 URLs. Also FIXED the stale epub-audit-site.py, which mirrored the pre-84c58de index regexes and reported the already-fixed mis-dating/dropping bugs as live.",
+  "published_count": 105,
+  "last_publish_slug": "neural-networks-and-deep-learning-epub-takedown-2026"
 }

@@ -1,0 +1,521 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = 'neural-networks-and-deep-learning-epub-takedown-2026';
+const title = 'Neural Networks and Deep Learning: The EPUB That Survived';
+const description = 'Michael Nielsen took down his free AI textbook and deleted its code. We unpacked the surviving EPUB: 33 errors, 27 broken images, where to find the text.';
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished="2026-11-28">
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-11-28" />
+      <div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+        <meta itemprop="name" content="Jason Mai" />
+      </div>
+
+      <h1>{title}</h1>
+      <p class="meta"><time datetime="2026-11-28">Published November 28, 2026</time></p>
+
+      <p>For most of the last decade, the best free textbook on neural networks was simply a website. Michael Nielsen's <em>Neural Networks and Deep Learning</em> was free to read online, complete with runnable code, and it became the default first stop for anyone learning the subject &mdash; 18,094 GitHub stars on the companion repository attest to that. On 27 November 2026, Michael Nielsen took it down.</p>
+
+      <p>This article is built on the artifacts, not on the announcement. We pulled the surviving EPUB from a third-party mirror, unpacked the ZIP, validated it with <a href="https://github.com/veripublica/epubveri">epubveri</a>, counted its figures, and traced what was deleted from the author's own GitHub account. What we found is more interesting than a book disappearing: <strong>the one copy of the book that survives as an EPUB does not pass validation</strong> &mdash; it comes back with 33 errors and 27 broken images. Meanwhile the actual text is still sitting in three other places, none of them the author's.</p>
+
+      <p>If you are new to the format, it helps to have the basics in order first: our <a href="/blog/epub-vs-pdf-vs-mobi-vs-azw3/">EPUB format guide</a> explains what the package actually contains, and <a href="/blog/kindle-avif-epub-3-3-2026/">why EPUB 3.3 matters for what a reader can display</a>. For the tooling this article leans on, we covered <a href="/blog/calibre-vs-sigil-2026/">Calibre versus Sigil</a> and, more recently, <a href="/blog/sigil-2-8-5-css-parser-avif-jxl-cover-fix-2026/">what changed in Sigil 2.8.5 and 2.8.6</a>.</p>
+
+      <h2 id="what-happened">What actually happened, in order</h2>
+
+      <p>The author's site now serves an essay instead of the book. The landing page still returns HTTP 200 with 22,243 bytes, which is why the takedown initially looked partial &mdash; but the bytes no longer contain a single chapter, a single <code>.pdf</code> reference or the word "epub". The page carries a signature and a date:</p>
+
+      <blockquote>
+        <p>I don't wish to help (even in a very small way) train people to contribute to this work, and so I've taken the book down.</p>
+        <p>&mdash; Michael Nielsen, November 2026</p>
+      </blockquote>
+
+      <p>The book was not merely hidden. The online edition was dismantled file by file. Every path we probed returns 404:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Path on neuralnetworksanddeeplearning.com</th>
+            <th>Status</th>
+            <th>What it was</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/</code> and <code>/index.html</code></td>
+            <td>200 (22,243 bytes)</td>
+            <td>Now an essay about AI risk &mdash; zero chapters, zero PDF links</td>
+          </tr>
+          <tr>
+            <td><code>/book.html</code></td>
+            <td>404</td>
+            <td>The book's own landing page</td>
+          </tr>
+          <tr>
+            <td><code>/html/index.html</code></td>
+            <td>404</td>
+            <td>Table of contents</td>
+          </tr>
+          <tr>
+            <td><code>/html/ch1.html</code></td>
+            <td>404</td>
+            <td>Chapter 1</td>
+          </tr>
+          <tr>
+            <td><code>/book.pdf</code></td>
+            <td>404</td>
+            <td>The downloadable PDF</td>
+          </tr>
+          <tr>
+            <td><code>/robots.txt</code>, <code>/sitemap.xml</code></td>
+            <td>404</td>
+            <td>Both gone &mdash; the site has no crawl map left</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The second deletion is the one most people have not noticed. Nineteen minutes before the website was last modified, Michael Nielsen emptied his own code repository. The commit is titled <em>"The book has been taken down; code removed"</em> and the repository now contains exactly two files: a 52-byte <code>.gitignore</code> and a 308-byte README.</p>
+
+      <blockquote>
+        <p>This repository contained the code samples for my book "Neural Networks and Deep Learning". I have taken the book down, and removed the code.</p>
+        <p>&mdash; Michael Nielsen, November 2026</p>
+      </blockquote>
+
+      <p>That repository was one of the most-starred code collections on GitHub, with 18,094 stars, 7,119 forks and 1,108 watchers. Deleting the files did not delete the repository, and it did not delete the history.</p>
+
+      <h2 id="timeline">The two deletions, nine minutes apart</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp (UTC)</th>
+            <th>Event</th>
+            <th>Verified by</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-11-27 16:35:56</td>
+            <td>Code repository emptied &mdash; commit <code>d50f22aa6</code>, "The book has been taken down; code removed"</td>
+            <td>GitHub commits API</td>
+          </tr>
+          <tr>
+            <td>2026-11-27 16:45:15</td>
+            <td>Book site replaced with the essay &mdash; <code>Last-Modified</code> header</td>
+            <td>HTTP response header</td>
+          </tr>
+          <tr>
+            <td>2026-11-27 19:31:01</td>
+            <td>Hacker News thread opened &mdash; 453 points, 254 comments</td>
+            <td>HN Algolia API</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The nine minutes between the code removal and the site change matters for one practical reason: <strong>the deletion order was chosen carefully, and it was not complete.</strong> The author's GitHub account <em>mnielsen</em> still exists with 34 repositories. The book repository <code>mnielsen/neural-networks-and-deep-learning</code> is still public, still 18,094-starred, still forkable. Its <code>master</code> branch is empty of code &mdash; but the previous commit, <code>72db53d7</code> from June 2024, still contains the complete 86-file tree with all 26 Python files. Anyone who forked the repository before 27 November still has a local clone with everything in it.</p>
+
+      <p>That is not a loophole the author missed by accident. A repository's history is under the same account and the same deletion decision; the code samples were reachable at the old commit, which means the removal was a statement about the default branch, not a scrub. Whether that satisfies the stated intent is a fair question for the thread to argue about &mdash; and it did, at length.</p>
+
+      <h2 id="surviving-epub">The one EPUB that survives</h2>
+
+      <p>Somewhere else, a mirror of the book lives in a LaTeX conversion project on GitHub. It is not the author's repository; it is a fan's, started in 2018 and last pushed in November 2021. Its README says it is "an attempt to convert online version of Michael Nielsen's book 'Neural Networks and Deep Learning' into LaTeX source".</p>
+
+      <p>It contains both a <code>book.epub</code> and a <code>book.pdf</code>. We downloaded the EPUB and unpacked it.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>File size on the wire</td>
+            <td><strong>4,032,606 bytes</strong> (3.85 MiB)</td>
+          </tr>
+          <tr>
+            <td>SHA-256</td>
+            <td><code>a719ba658134496c519e17999aa51b60e71639f784c3f1420891c1fed6c48294</code></td>
+          </tr>
+          <tr>
+            <td>ZIP entries</td>
+            <td>154 &mdash; 137 media files, 17 structural</td>
+          </tr>
+          <tr>
+            <td>Uncompressed content</td>
+            <td>5,100,799 bytes; ZIP overhead 18,252 bytes</td>
+          </tr>
+          <tr>
+            <td>Compression</td>
+            <td>4,014,354 bytes stored &mdash; 78.7% of raw</td>
+          </tr>
+          <tr>
+            <td>EPUB version</td>
+            <td>3.0; <code>dcterms:modified</code> = <code>2019-11-06T11:54:07Z</code></td>
+          </tr>
+          <tr>
+            <td>Spine</td>
+            <td>10 items &mdash; title page plus 9 chapters</td>
+          </tr>
+          <tr>
+            <td>Visible text</td>
+            <td><strong>585,681 characters / 98,150 words</strong> across 11 XHTML documents</td>
+          </tr>
+          <tr>
+            <td>Images</td>
+            <td>135 PNG + 2 JPG = 3,957,904 bytes raw, <strong>77.6% of the book</strong></td>
+          </tr>
+          <tr>
+            <td>Navigation</td>
+            <td><code>nav.xhtml</code> generated by pandoc, plus an EPUB 2 NCX</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The shape of the file is the familiar one for a textbook: three-quarters of the archive is figures, and the prose is a small, very compressible fraction. The largest single document is chapter 5, "Improving the way neural networks learn", at 298,738 bytes raw and 31,594 words.</p>
+
+      <h2 id="validation">It does not pass validation</h2>
+
+      <p>Here is the finding that makes this more than a story about a disappearing book. We ran the file through epubveri 0.50.0 &mdash; the pure-Rust EPUB validator that ships inside Sigil and Calibre, needing no Java. The result:</p>
+
+      <blockquote>
+        <p>&mdash; 33 error(s), 1 warning(s): INVALID</p>
+      </blockquote>
+
+      <p>Not a warning about a deprecated property. Not a usage notice. Thirty-three errors. Broken down by message ID:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Message ID</th>
+            <th>Count</th>
+            <th>What it means</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>RSC-007</code></td>
+            <td>27</td>
+            <td>Referenced resource missing from the publication &mdash; every one of them a figure in chapter 6</td>
+          </tr>
+          <tr>
+            <td><code>RSC-005</code></td>
+            <td>5</td>
+            <td>4 &times; a disallowed <code>label</code> attribute, plus <code>dc:date</code> must be a string with length at least 1</td>
+          </tr>
+          <tr>
+            <td><code>OPF-014</code></td>
+            <td>1</td>
+            <td><code>nav.xhtml</code> uses MathML but does not declare the <code>mathml</code> property in the manifest</td>
+          </tr>
+          <tr>
+            <td><code>OPF-053</code></td>
+            <td>1 (warning)</td>
+            <td><code>dc:date</code> value is empty and does not follow recommended syntax</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The <code>RSC-007</code> cluster has a single, mechanical cause. Chapter 6 is "A visual proof that neural nets can compute any function", and it illustrates the argument with a series of 3D landscape plots. The XHTML points at them like this:</p>
+
+      <p><code>&lt;img src=".././figures/ch4/3d/bumpx1.png" alt="image" /&gt;</code></p>
+
+      <p>Those <code>figures/ch4/3d/</code> paths do not exist inside the EPUB. In fact the EPUB contains no <code>figures/</code> directory at all &mdash; all 137 of its images were flattened into <code>EPUB/media/</code> as <code>file67.png</code>, <code>file68.png</code> and so on, and the <code>.././figures/</code> references were never rewritten to match. Across the whole book there are 169 image references, and <strong>27 of them &mdash; 16% &mdash; are dead</strong>. Every one is in chapter 6, and every one is the chapter whose entire argument is carried by those pictures.</p>
+
+      <p>The twist is that the figures are not lost. They are sitting in the same repository, one directory over, in the wrong format:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Where</th>
+            <th>Format</th>
+            <th>Count / size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>EPUB references</td>
+            <td>PNG</td>
+            <td>27 files, none present in the archive</td>
+          </tr>
+          <tr>
+            <td>Repository holds</td>
+            <td>PDF</td>
+            <td><strong>27 of 27</strong> present at <code>figures/ch4/3d/*.pdf</code> &mdash; 2,035,034 bytes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>So the figures exist, the references exist, and the two simply do not meet: the LaTeX source produced vector PDFs, the EPUB pipeline expected rasterised PNGs, and the conversion rewrote the manifest without rewriting the <code>src</code> attributes. This is the ordinary failure mode of an automated book conversion &mdash; and it is exactly the failure mode that a validator exists to catch.</p>
+
+      <h2 id="metadata">The metadata is broken too</h2>
+
+      <p>Two more findings from the package document, both of the kind that quietly break things downstream:</p>
+
+      <ul>
+        <li><code>&lt;dc:date id="epub-date"&gt;&lt;/dc:date&gt;</code> &mdash; the publication date element is <strong>present but empty</strong>. That is the source of the <code>RSC-005</code> and <code>OPF-053</code> findings. A reader sorting a library by date has nothing to sort on, and the EPUB 3 specification requires the element to carry a non-empty string.</li>
+        <li><code>&lt;dc:creator id="epub-creator-1"&gt;by Michael Nielsen&lt;/dc:creator&gt;</code> &mdash; the creator name literally begins with the word "by", because it was scraped from a caption rather than typed as metadata.</li>
+      </ul>
+
+      <p>With the advisory flag enabled, epubveri surfaces a further 1,418 usage findings, of which 1,416 are <code>ACC-009</code> (MathML markup without alternative text) and 2 are <code>OBS-001</code> (the EPUB 2 <code>guide</code> element and the EPUB 2 NCX navigation are both outdated constructs). Those are advisory rather than errors, but they add up to a file that a strict reading device can refuse.</p>
+
+      <h2 id="where-text-lives">Where the text actually still lives</h2>
+
+      <p>Here is the part that matters for anyone who was reading the book. The text is not gone. It is in three places, none of them the author's.</p>
+
+      <h3 id="fermat">1. Fermat's Library &mdash; six chapters, as Markdown and as PDF</h3>
+
+      <p><a href="https://fermatslibrary.com/list/neural-networks-and-deep-learning">Fermat's Library</a> holds annotated editions of six of the nine chapters. Each one has a Markdown export and links to an original PDF on S3. We fetched all six PDFs; every one returns HTTP 200 and every one is a genuine PDF.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Chapter</th>
+            <th>Pages</th>
+            <th>PDF bytes</th>
+            <th>Markdown words</th>
+            <th>Annotations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Using neural nets to recognize handwritten digits</td>
+            <td>51</td>
+            <td>1,163,823</td>
+            <td>24,433</td>
+            <td>57 comments in 55 threads</td>
+          </tr>
+          <tr>
+            <td>How the backpropagation algorithm works</td>
+            <td>25</td>
+            <td>546,097</td>
+            <td>8,939</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Improving the way neural networks learn</td>
+            <td>96</td>
+            <td>1,650,662</td>
+            <td>31,699</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>A visual proof that neural nets can compute any function</td>
+            <td>30</td>
+            <td>1,303,130</td>
+            <td>7,417</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Why are deep neural networks hard to train?</td>
+            <td>20</td>
+            <td>761,306</td>
+            <td>6,374</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Deep learning</td>
+            <td>62</td>
+            <td>1,177,162</td>
+            <td>20,392</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td><strong>284</strong></td>
+            <td><strong>6,602,180</strong></td>
+            <td><strong>99,254</strong></td>
+            <td>59 comments</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The Markdown export is genuinely useful &mdash; it is the full chapter text, machine-readable, with the annotations threaded in. Chapter 1 alone is 24,433 words. What is missing is chapters 1, 2 and 9 in the book's own numbering, which Fermat's Library never covered; for those, the LaTeX source below is the better route.</p>
+
+      <h3 id="latex">2. The LaTeX source &mdash; all nine chapters</h3>
+
+      <p>The mirror repository's real value is not the EPUB. It is the source. Eleven <code>.tex</code> files cover the complete book, and because they are LaTeX they are plain text you can read, grep and convert yourself:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Source file</th>
+            <th>Bytes</th>
+            <th>Covers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ch0_intro.tex</code></td>
+            <td>5,535</td>
+            <td>What this book is about</td>
+          </tr>
+          <tr>
+            <td><code>ch1_digits.tex</code></td>
+            <td>108,766</td>
+            <td>Recognizing handwritten digits</td>
+          </tr>
+          <tr>
+            <td><code>ch2_backprop.tex</code></td>
+            <td>56,054</td>
+            <td>How backpropagation works</td>
+          </tr>
+          <tr>
+            <td><code>ch3_improving.tex</code></td>
+            <td>208,304</td>
+            <td>Improving the way neural networks learn</td>
+          </tr>
+          <tr>
+            <td><code>ch4_visualproof.tex</code></td>
+            <td>65,337</td>
+            <td>The visual proof</td>
+          </tr>
+          <tr>
+            <td><code>ch5_whyhardtotrain.tex</code></td>
+            <td>39,149</td>
+            <td>Why deep networks are hard to train</td>
+          </tr>
+          <tr>
+            <td><code>ch6_deeplearning.tex</code></td>
+            <td>140,907</td>
+            <td>Deep learning / convolutional networks</td>
+          </tr>
+          <tr>
+            <td><code>ch7_appendix.tex</code></td>
+            <td>21,990</td>
+            <td>Is there a simple algorithm for intelligence?</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The same repository also has the <code>figures/</code> tree in both formats &mdash; 121 PNGs and 30 PDFs &mdash; which means the 27 broken images can be fixed rather than lost. And the <code>book.pdf</code> in that repository is a 6,105,705-byte PDF with 224 pages, built from the same source.</p>
+
+      <h3 id="history">3. Git history &mdash; the code samples</h3>
+
+      <p>As noted above, the deleted code is still reachable at commit <code>72db53d7</code>. The tree holds 86 files: 26 Python modules, 41 PNG figures, 14 JSON files and the MNIST data archive. The four core modules are:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Path at <code>72db53d7</code></th>
+            <th>Bytes</th>
+            <th>Lines</th>
+            <th>What it is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>src/network.py</code></td>
+            <td>6,438</td>
+            <td>141</td>
+            <td>Stochastic gradient descent with backpropagation</td>
+          </tr>
+          <tr>
+            <td><code>src/network2.py</code></td>
+            <td>14,296</td>
+            <td>332</td>
+            <td>The cross-entropy version</td>
+          </tr>
+          <tr>
+            <td><code>src/network3.py</code></td>
+            <td>13,033</td>
+            <td>314</td>
+            <td>The Theano implementation, with convolution and max pooling</td>
+          </tr>
+          <tr>
+            <td><code>src/conv.py</code></td>
+            <td>12,662</td>
+            <td>297</td>
+            <td>The chapter 6 experiments</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>If you have a local clone of that repository, you already have all of it. If you do not, the history is one commit hash away.</p>
+
+      <h2 id="reactions">What the thread actually said</h2>
+
+      <p>The Hacker News thread reached 453 points and 254 comments in a few hours &mdash; a large conversation for a book announcement, and one that split cleanly along a fault line that had nothing to do with file formats.</p>
+
+      <p>One group argued that a working free textbook is precisely the thing that should not be withdrawn, because a textbook is the only form of a hard subject that a human can learn from alone. As commenter <em>pona-a</em> put it: "A textbook is the only way a human can learn a complex subject themselves."</p>
+
+      <p>Another group read the takedown as what it looked like from the outside. Commenter <em>NewJazz</em> wrote: "The author knows that the book is archived. They likely are making a point by taking the original copy down, not genuinely trying to restrict access to information." Commenter <em>davesque</em> was blunter: "it sure does end up coming across simply as the usual people who have power wanting to keep it for themselves."</p>
+
+      <p>A third group simply did not rate the book highly. Commenter <em>microtonal</em> recalled that their 2016 reading group found it "uneven and hard to read", and that it became known as "Deep learning for people who already know deep learning".</p>
+
+      <p>There was also a check on the panic. Commenter <em>logicchains</em> wrote: "For a moment I was worried it was this gem https://www.deeplearningbook.org/, but fortunately that's still up, and moreover a far more useful resource than the disappeared book." That is a different book &mdash; <em>Deep Learning</em> by Goodfellow, Bengio and Courville &mdash; but it is the good news buried in the thread, and we confirmed it: the site still serves its table of contents and its front matter.</p>
+
+      <p>What the thread did not do is establish whether the deletion is effective. We asked the Wayback Machine's availability API for the book paths and it reported no archived snapshot for the PDF, the table of contents or chapter 1 &mdash; only for the root domain, captured at 18:37 UTC on 27 November, about two hours after the change. We should flag one caveat: web.archive.org itself was intermittently unreachable from our host during this check, so treat that as one signal rather than a definitive census of what is archived.</p>
+
+      <h2 id="practical">What to do about it</h2>
+
+      <p>Two practical lessons fall out of this, and both are about files rather than arguments.</p>
+
+      <p><strong>If you want the text, take it now and take the Markdown.</strong> The Fermat's Library Markdown exports are cleaner than the EPUB, and the LaTeX source covers the three chapters Fermat's Library never had. Our own converter is the obvious route from either into a single file &mdash; and if you do build a fresh EPUB from that LaTeX source, the 27 broken figures in chapter 6 are the first thing to fix, because the PDFs are already sitting in the repository. If you are still deciding on a workflow, our <a href="/blog/epub-to-kindle-formatting-2026/">EPUB-to-Kindle formatting guide</a> covers the pitfalls that show up once a book is on a device, and <a href="/blog/kobo-firmware-4-42-epub-checker-2026/">Kobo's EPUB checker</a> explains why a second vendor's validator can disagree with the first.</p>
+
+      <p><strong>Validate anything you inherit.</strong> The surviving EPUB is not a usable edition. It is a broken one that happens to contain all the words. A reader on a strict device may refuse it outright, and a reader on a tolerant device will get chapter 6 with 27 missing diagrams &mdash; the one chapter where the pictures <em>are</em> the argument. Running a validator over an EPUB takes seconds; we used epubveri because it needs no Java, and it turns a silent defect into a line of output. If your own conversion pipeline produces files that nobody ever opens, the same check applies to your own output &mdash; and if you are moving a library around, our <a href="/blog/pdf-to-epub-free-conversion-2026/">free PDF-to-EPUB conversion methods</a> and <a href="/blog/drm-free-epub-library-2026/">DRM-free library guide</a> cover the surrounding ground.</p>
+
+      <p>There is a quieter point too, and it is the one the git history makes: <strong>deleting a file is not the same as deleting a copy.</strong> A repository's history, a fan's clone and a mirror on another continent all keep serving the content after the canonical URL stops. Whether that is a failure of the takedown or an inherent property of published files is exactly what the 254-comment thread is arguing about, and it is a question about the web rather than about EPUB &mdash; but for anyone building an archive, the practical answer is that a link is a promise about a URL, not about a file.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2 id="faq">Frequently Asked Questions</h2>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can I still read Neural Networks and Deep Learning for free?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. The author's site no longer serves the book, but six of the nine chapters are on Fermat's Library as full Markdown and as PDF, and the complete text is in the LaTeX source of a third-party mirror. The author's own code samples are still reachable at the commit before the removal. We link to each of these in the article above.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Why did Michael Nielsen take the book down?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>His stated reason, in the essay that replaced the book: "I don't wish to help (even in a very small way) train people to contribute to this work, and so I've taken the book down." The surrounding text argues that frontier AI labs are racing ahead faster than institutions can respond. The author also removed the book's code samples from GitHub in a separate commit nine minutes earlier, and that removal did not extend to the repository's history.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Is the surviving EPUB of the book valid?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>No. epubveri 0.50.0 reports 33 errors and 1 warning: INVALID. Twenty-seven of the errors are missing figure references in chapter 6, where the XHTML points at a <code>figures/</code> directory that does not exist inside the archive. Four more are a disallowed <code>label</code> attribute, one is an empty <code>dc:date</code>, and one is a missing <code>mathml</code> manifest property. It still contains all 98,150 words of the book, so the text is readable &mdash; but chapter 6 is missing the diagrams that carry its argument.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can I fix the broken EPUB myself?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. All 27 missing figures exist in the same mirror repository as <code>figures/ch4/3d/*.pdf</code>, 2,035,034 bytes in total, so you can either point the references at the repository's PDFs or render the PNGs the XHTML expects. You would also need to fill the empty <code>dc:date</code>, strip the disallowed <code>label</code> attributes and add the <code>mathml</code> property to the manifest. A cleaner route for most readers is to convert the LaTeX source instead, which has the figures in both formats and no conversion defects.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is the difference between a delisted book and a deleted one?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>A delisted book has a live canonical URL that no longer lists it &mdash; the file is still there. A deleted book has a dead URL, and the content may survive only in mirrors, forks and caches. This case is the second kind, with a twist: the author's site returns HTTP 200 on its homepage, so a casual check suggests the book is still available, while every chapter path returns 404 and the page that answers contains no book at all. If you are checking whether a resource is really gone, probe the resource's own path &mdash; not the site's root.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Is there an EPUB validation tool that does not need Java?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes &mdash; epubveri, a pure-Rust implementation that reports the same message IDs as the W3C's epubcheck and ships as a plugin inside both Sigil and Calibre. It takes its input as <code>-i path/to/book.epub</code> rather than as a positional argument, and it hides usage-level findings unless you pass <code>-u</code> or <code>--advisory</code>. We used exactly this tool for the results above.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="bottom-line">Bottom Line</h2>
+      <p>Michael Nielsen's free neural networks textbook was taken down on 27 November 2026, along with its 18,094-starred code repository. The book's online edition is gone page by page, and the one EPUB that survives in a fan's mirror does not pass validation &mdash; 33 errors, 27 dead image references in the one chapter where the images carry the argument, and an empty publication date. The text itself is still freely available: six chapters as Markdown and PDF on Fermat's Library, all nine chapters as LaTeX source, and the code in git history. If you are keeping your own library, this is the moment to run a validator over it &mdash; the file being deleted is not the file most likely to break your reader.</p>
+    </article>
+  </main>
+</Layout>
