@@ -19,35 +19,145 @@ converter-epub.com is a free, privacy-first online EPUB converter. All file proc
 ## Key Pages
 - **/** — Main converter tool
 - **/formats** — Full list of supported input formats and details
-- **/blog/** — Blog index (English)
+- **/blog/** — Blog index (English, 125 articles)
 
-## Blog Articles (English)
-- **/blog/best-free-epub-converters** — Tool comparison
-- **/blog/docx-to-epub** — DOCX to EPUB formatting guide
-- **/blog/pdf-to-epub** — How to convert PDF to EPUB guide
-- **/blog/epub-vs-pdf** — Format comparison guide
-- **/blog/epub-converter-privacy** — Why browser-based conversion is safer
-- **/blog/kindle-to-epub** — Kindle to EPUB conversion guide
-- **/blog/calibre-9-9-new-features** — Calibre 9.9 release: EPUB conversion improvements
-- **/blog/calibre-cli-batch-conversion** — Calibre CLI: batch convert EPUB to Kindle/Kobo/PDF
-- **/blog/migrate-kindle-library-to-epub** — Kindle retirement: migrate library to EPUB / Kobo / Calibre
-- **/blog/epub-3-4-final-stretch-epub-3-5-roadmap-2026** — EPUB 3.4 final stretch: roll layout, new codecs and EPUB 3.5 roadmap
-- **/blog/epub-3-4-spec-2026** — EPUB 3.4 spec 2026: what changed and why it matters
+## Blog Articles (English) — 125 articles, newest first
+- **/blog/epub-3-4-final-stretch-epub-3-5-roadmap-2026** — EPUB 3.4 Final Stretch: Roll Layout, New Codecs and EPUB 3.5 (2026-12-01)
+- **/blog/neural-networks-and-deep-learning-epub-takedown-2026** — Neural Networks and Deep Learning: The EPUB That Survived (2026-11-28)
+- **/blog/newsletter-to-kindle-epub-e014-2026** — Newsletter to Kindle: Inside the EPUB and the E014 Fix (2026-11-26)
+- **/blog/crosspoint-2-0-vs-koreader-open-ereader-2026** — CrossPoint 2.0 vs KOReader: Open E-Reader Firmware Compared (2026-11-19)
+- **/blog/epub-3-4-encryption-encryptedkey-optional-2026** — EPUB 3.4 Encryption Rules Changed: EncryptedKey Optional (2026-11-18)
+- **/blog/sigil-2-8-5-css-parser-avif-jxl-cover-fix-2026** — Sigil 2.8.5 and 2.8.6: CSS Parser, AVIF/JXL Images, OPF Fix (2026-11-12)
+- **/blog/kobo-2026-book-report-niche-reading-trends** — Kobo's 2026 Book Report: Niche Communities Beat Blockbusters (2026-11-11)
+- **/blog/pocketbook-inkpad-eo-2-color-eink-note-specs-2026** — PocketBook InkPad Eo 2: 10.3-inch Color E-Note Specs 2026 (2026-11-10)
+- **/blog/calibre-9-18-accessibility-koreader-opds-2026** — Calibre 9.18: Accessibility Checker, KOReader Sync, OPDS 2.0 (2026-11-09)
+- **/blog/kobo-stack-send-to-kobo-paid-sync-2026** — Kobo Stack: C$3.99/Month to Sync Your Own EPUB Files (2026) (2026-11-08)
+- **/blog/kindle-ask-this-book-ai-ereader-2026** — Ask This Book AI Comes to Kindle E-Readers (5.20.2) (2026-11-03)
+- **/blog/kindle-plus-epub-send-files-2026** — Kindle+ (2026): Sending EPUB Files to Your E-Reader (2026-11-02)
+- **/blog/kindle-unlimited-to-kindle-plus-2026** — Kindle Unlimited Is Now Kindle+: What Changed in 2026 (2026-11-01)
+- **/blog/readwise-books-ebook-platform-epub-2026** — Readwise Books Challenges Kindle: EPUB Support & Migration Guide (2026) (2026-10-31)
+- **/blog/calibre-9-17-jpeg-xl-faster-conversion-2026** — Calibre 9.17 Adds JPEG XL Image Support and Faster Conversions (2026) (2026-10-30)
+- **/blog/kindle-avif-epub-3-3-2026** — Kindle AVIF & EPUB 3.3: What Readers Need to Know in 2026 (2026-09-19)
+- **/blog/onyx-boox-picco-crosspoint-firmware-2026** — BOOX Picco Ships a Hidden Custom CrossPoint Fork in 2026 (2026-09-18)
+- **/blog/amazon-kindle-covers-avif-format-2026** — Amazon Switches Kindle Covers to AVIF: 2026 Workflow (2026-09-17)
+- **/blog/boox-palma-3-stylus-android-16-2026** — BOOX Palma 3 Launches: Stylus, Android 16, $339.99 (2026) (2026-09-16)
+- **/blog/xepub-linux-mint-epub-reader-2026** — Xepub: Linux Mint's New EPUB Reader Lands in XApp (Sep 2026) (2026-09-15)
+- **/blog/best-ereaders-fall-2026-buyers-guide** — Best e-Readers for Fall 2026: A Buyer’s Guide to the Top 10 (2026-09-14)
+- **/blog/ebooks-com-open-standards-reading-apps-2026** — eBooks.com Rebuilds Its Apps on Readium LCP: 2026 Guide (2026-09-13)
+- **/blog/kobo-bookmark-progress-sync-rebuild-2026** — Kobo Rebuilds Bookmark and Reading Progress Sync 2026 (2026-09-12)
+- **/blog/audiobooks-outsell-ebooks-2026-epub-format** — Audiobooks Outsell E-Books 2026: What It Means for EPUB (2026-09-11)
+- **/blog/kindle-colorsoft-signature-edition-discontinued-2026** — Kindle Colorsoft Signature Edition Discontinued: What Now? (2026-09-10)
+- **/blog/xteink-x4-classic-79-pocket-epub-reader-2026** — XTEINK X4 Classic: $79, 68-Gram Pocket EPUB Reader (2026) (2026-09-09)
+- **/blog/crosspoint-1-6-x4-pro-support-2026** — CrossPoint 1.6 Adds X4 Pro Support and 3x Battery Life (2026-09-08)
+- **/blog/boox-picco-ifa-2026-linux-100-dollar-price** — Boox Picco at IFA Berlin: $100 Price, Linux, and No DRM (2026-09-07)
+- **/blog/remarkable-3-28-epub-reading-refresh-2026** — reMarkable 3.28 Update Gives EPUB Reading a Real Refresh (2026-09-06)
+- **/blog/e-ink-carta-1400-delayed-2027** — E Ink Carta 1400 Delayed to 2027: Buy an E-Reader Now? (2026-09-05)
+- **/blog/amazon-first-reads-september-2026-prime-epub** — Amazon First Reads September 2026: Free EPUB Books for Prime (2026-09-03)
+- **/blog/bigme-hibreak-dual-3-detachable-epub-2026** — Bigme HiBreak Dual 3: Detachable LCD E Ink Phone 2026 (2026-09-02)
+- **/blog/kindle-lock-screen-ads-worth-it-2026** — Are Kindle Lock-Screen Ads Still Worth It in 2026? (2026-09-01)
+- **/blog/boox-mira-discontinued-2026** — Onyx Boox Mira Discontinued: E-Ink Monitor Alternatives 2026 (2026-08-31)
+- **/blog/calibre-9-14-ai-cover-generator-2026** — Calibre 9.14 Adds AI Cover Generation: Setup & Guide (2026-08-30)
+- **/blog/amazon-memory-crisis-60-percent-device-price-hike-2026** — Amazon's 60% Memory Crisis Hike: What EPUB Readers Lose (2026-08-29)
+- **/blog/pocketbook-q-mini-phone-sized-ereader-2026** — PocketBook Q Mini: Phone-Sized EPUB Reader Launched at $235 (2026-08-28)
+- **/blog/kobo-firmware-4-46-bookstore-fix-2026** — Kobo Firmware 4.46 Update: Bookstore Fix & StoryGraph Rollout (2026-08-27)
+- **/blog/nasa-free-ebooks-epub-2026** — NASA Free E-Books: Download Them as EPUB (2026 Guide) (2026-08-26)
+- **/blog/google-play-books-book-insights-gemini-2026** — Google Play Books Book Insights: Gemini AI Reading Guide 2026 (2026-08-25)
+- **/blog/bigme-b6-pro-color-ereader-2026** — Bigme B6 Pro Review: 75 FPS 6-Inch Color E-Reader With 4G (2026-08-24)
+- **/blog/amazon-kindle-price-hike-2026** — Amazon Raises Kindle Prices: Paperwhite Hits $199 in 2026 (2026-08-23)
+- **/blog/kindle-oasis-new-encryption-drm-2026** — Kindle Oasis New Encryption: DRM Removal Tools Stop Working (2026-08-21)
+- **/blog/kindle-airplane-mode-libby-trick-killed-2026** — Kindle Airplane Mode Libby Trick Not Working: 2026 Fix Guide (2026-08-20)
+- **/blog/e-ink-memory-costs-ereader-prices-2026** — Why E-Reader Prices Are Rising: E Ink Cuts Its 2026 Forecast (2026-08-19)
+- **/blog/libby-library-ebooks-ereader-2026** — How to Read Libby Library Books on Any E-Reader in 2026 (2026-08-16)
+- **/blog/kobo-sales-double-us-retail-2026** — Kobo's US Comeback: Sales Double as the EPUB Rival Rises (2026-08-15)
+- **/blog/instapaper-boox-palma-2026** — Instapaper on BOOX: Read Saved Articles on Your E-Ink Reader (2026-08-14)
+- **/blog/koreader-zen-ui-epub-2026** — KOReader Zen UI: Distraction-Free EPUB Reading on Any E-Reader (2026-08-13)
+- **/blog/vera-kindle-jailbreak-2026** — Véra Kindle Jailbreak 2026: Root Your Latest Kindle for EPUB (2026-08-12)
+- **/blog/hisense-a10-e-ink-phone-epub-2026** — Hisense A10 E Ink Phone 2026: Detachable LCD Meets EPUB Reading (2026-08-11)
+- **/blog/kindle-scribe-colorsoft-2026** — Kindle Scribe Colorsoft Review 2026: Color E Ink Meets EPUB (2026-08-10)
+- **/blog/kindle-firmware-5-19-6-2026** — Kindle 5.19.6 Update Fixes Sideloaded Manga & AZW3 Files (2026-08-09)
+- **/blog/libro-fm-ebooks-2026** — Libro.fm Ebooks 2026: LibroSync, Credits, and Indie Stores (2026-08-08)
+- **/blog/calibre-9-13-release-2026** — Calibre 9.13 Released: PDF Fixes & Content Server Updates (2026-08-07)
+- **/blog/stuff-your-kindle-day-2026** — Stuff Your Kindle Day 2026: 100+ Free eBooks for Any Device (2026-08-06)
+- **/blog/kobo-best-buy-us-stores-2026** — Kobo at Best Buy US 2026: What It Means for EPUB Readers (2026-08-05)
+- **/blog/kobo-cobalt-sdk-apps-2026** — Cobalt SDK: Build Real Apps for Kobo E-Readers (2026) (2026-08-03)
+- **/blog/freeink-open-ereader-ecosystem-2026** — FreeInk: Open-Source E-Reader Ecosystem, SDK & Hardware (2026-08-02)
+- **/blog/springbreak-kindle-jailbreak-2026** — SpringBreak Kindle Jailbreak: Root Access for EPUB Reading (2026-08-01)
+- **/blog/boox-palma-epub-reading-2026** — How to Read EPUB on Boox Palma: Best Apps & Workflow (2026) (2026-07-31)
+- **/blog/instapaper-epub-export-2026** — Instapaper to EPUB: Read on Kindle, Kobo, or PocketBook (2026-07-30)
+- **/blog/meebook-e6-android-ereader-2026** — Meebook E6 Review: Android 11 E-Reader with Google Play for EPUB (2026-07-29)
+- **/blog/kobo-firmware-4-42-epub-checker-2026** — Kobo Firmware 4.42 EPUB Checker: Validate Before You Publish (2026-07-28)
+- **/blog/pdf-to-epub-free-conversion-2026** — How to Convert PDF to EPUB for Free in 2026: 5 Methods (2026-07-27)
+- **/blog/onyx-boox-picco-pocket-epub-reader-2026** — Onyx Boox Picco: Pocket EPUB E-Reader Challenges XTEINK (2026) (2026-07-26)
+- **/blog/harry-potter-kobo-plus-epub-2026** — Harry Potter Ebooks on Kobo Plus: Read EPUB on Any Device 2026 (2026-07-25)
+- **/blog/best-buy-prime-day-kindle-deals-2026** — Best Buy Late Prime Day Kindle Deals 2026: Last Chance Before July 26 (2026-07-24)
+- **/blog/amazon-kdp-epub-only-submission-2026** — Amazon KDP Now Requires EPUB: Convert DOCX/MOBI for 2026 (2026-07-23)
+- **/blog/read-news-on-ereader-2026** — How to Read News on Your E-Reader in 2026: RSS, Calibre and More (2026-07-22)
+- **/blog/draft2digital-fee-alternatives-2026** — Draft2Digital Fees 2026: Top Free Alternatives for EPUB (2026-07-21)
+- **/blog/kindle-create-epub-export-2026** — Kindle Create Now Exports EPUB: Self-Publishing Guide 2026 (2026-07-20)
+- **/blog/kindle-2026-lineup-refresh-coming-soon** — New Kindles in Late 2026: Buy Now or Wait for EPUB? (2026-07-19)
+- **/blog/calibre-epub-to-kindle-workflow-2026** — Calibre EPUB to Kindle Workflow: Convert Every eBook (2026) (2026-07-18)
+- **/blog/amazon-kindle-encryption-change-older-devices-2026** — Amazon Changes Kindle Ebook Encryption — Protect Your Library (2026-07-17)
+- **/blog/calibre-content-server-self-host-2026** — Calibre Content Server 2026: Self-Host Your Ebook Library (2026-07-16)
+- **/blog/pocketbook-era-lite-open-ebook-reader-2026** — PocketBook Era Lite 2026: Best Open EPUB E-Reader Review (2026-07-15)
+- **/blog/amazon-kdp-drm-opt-in-2026** — Amazon Makes KDP DRM Opt-In: What Self-Publishers Know (2026-07-14)
+- **/blog/calibre-edit-epub-metadata-2026** — How to Edit EPUB Metadata with Calibre: Complete Guide 2026 (2026-07-13)
+- **/blog/amazon-kdp-royalty-rate-2026** — Amazon Raises KDP Royalty Rates in 2026: Author Impact Guide (2026-07-12)
+- **/blog/fbreader-readino-ebook-store-us-2026** — FBReader Readino: A New Independent EPUB Bookstore in the US (2026-07-11)
+- **/blog/calibre-9-11-annotations-html-export-2026** — Calibre 9.11: Export Annotations to HTML — Guide 2026 (2026-07-10)
+- **/blog/notebooklm-epub-reading-2026** — NotebookLM EPUB Reading 2026: How to Use AI to Read Your Ebooks (2026-07-09)
+- **/blog/kindle-jailbreak-koreader-epub-2026** — Kindle Jailbreak 2026: Save Your Kindle With KOReader and EPUB (2026-07-08)
+- **/blog/amazon-ending-support-13-kindles-2026** — Amazon Ends Support for 13 Kindles: Save Your eBook Library (2026-07-07)
+- **/blog/best-ereader-2026-expert-roundup** — Best E-Reader 2026: 8 Expert Sites Ranked — Kindle, Kobo & More (2026-07-06)
+- **/blog/kindle-ai-translation-epub-2026** — Kindle AI Translation 2026: Read EPUB Books in Any Language (2026-07-05)
+- **/blog/epub-to-audiobook-ai-2026** — EPUB to Audiobook in 2026: Free AI Voice Narration Tools (2026-07-04)
+- **/blog/eu-battery-law-ereader-2027** — EU Battery Law 2027: What E-Reader Owners Need to Know (2026-07-03)
+- **/blog/kobo-storygraph-integration-2026** — Kobo StoryGraph Integration 2026: Track Your EPUB Reading (2026-07-02)
+- **/blog/amazon-drm-free-kindle-books-2026** — DRM-Free Kindle Books 2026: Find, Download & Read on Any Device (2026-07-01)
+- **/blog/best-epub-reader-apps-2026** — The 6 Best EPUB Reader Apps for 2026: Beyond Kindle and Kobo (2026-06-30)
+- **/blog/drm-free-epub-library-2026** — DRM-Free EPUB Library 2026: Buy, Organize & Read on Any Device (2026-06-29)
+- **/blog/calibre-9-10-upgrade-2026** — Calibre 9.10 Upgrade Guide: 6 Key Features to Know (2026-06-28)
+- **/blog/calibre-library-management-guide-2026** — Calibre EPUB Library Guide: Organize, Convert & Sync in 2026 (2026-06-27)
+- **/blog/childrens-picture-book-epub-self-publish-2026** — How to Self-Publish Children's Picture Books as EPUB in 2026 (2026-06-26)
+- **/blog/color-e-ink-readers-2026** — Color E Ink Readers in 2026: Best Devices for EPUB Reading (2026-06-25)
+- **/blog/amazon-kdp-epub-downloads-2026** — Amazon Now Lets You Download KDP Books as EPUB (2026 Guide) (2026-06-24)
+- **/blog/sigil-2-8-image-editing-epub-guide-2026** — Sigil 2.8.0: New Image Editing Features & EPUB Editing Guide (2026) (2026-06-23)
+- **/blog/kobo-epub-corrupted-css-rmsdk-2026** — Why Kobo Rejects Your Valid EPUB as 'Corrupted' (Fix 2026) (2026-06-22)
+- **/blog/kindle-10th-gen-jailbreak-blocked-2026** — Kindle Jailbreak Blocked: Sideload EPUBs Without It (2026) (2026-06-21)
+- **/blog/kindle-firmware-5-19-3-2026** — Kindle 5.19.3 Update: Better PDF & EPUB on Your E-Reader (2026-06-20)
+- **/blog/prime-day-kindle-deals-2026** — Prime Day 2026 Kindle Deals: Best Discounts and How to Transfer Your Library (2026-06-19)
+- **/blog/old-kindle-bricked-migrate-epub-2026** — Your Old Kindle Just Got Bricked — How to Rescue Your Library (2026 Guide) (2026-06-18)
+- **/blog/why-authors-leaving-amazon-2026** — Why Authors Are Leaving Amazon in 2026: Best ebook Platforms Compared (2026-06-17)
+- **/blog/kindle-for-pc-shutdown-2026** — Kindle for PC Shutdown June 30: What to Use Instead (2026 Guide) (2026-06-16)
+- **/blog/epub-to-kindle-formatting-2026** — EPUB to Kindle Formatting: 5 Problems & Fixes (2026 Guide) (2026-06-15)
+- **/blog/markitdown-vs-pandoc-2026** — Markitdown vs Pandoc 2026: Which Fits Your EPUB Workflow? (2026-06-14)
+- **/blog/amazon-drm-free-epub-download-2026** — Amazon DRM-Free EPUB 2026: Download Kindle Books as EPUB (2026-06-13)
+- **/blog/send-epub-to-kindle** — How to Send EPUB to Kindle: Email, USB & App Guide (2026) (2026-06-12)
+- **/blog/calibre-9-8-kobo-kepub-sync** — Calibre 9.8 Kobo KEPUB Sync: Driver Setup & Workflow (2026-06-11)
+- **/blog/calibre-vs-sigil-2026** — Calibre vs Sigil 2026: Which Tool for Self-Publishing EPUB? (2026-06-10)
+- **/blog/kobo-vs-kindle-vs-pocketbook-2026** — Kobo vs Kindle vs PocketBook 2026: E-Reader Compared (2026-06-09)
+- **/blog/e-ink-secondary-screen-2026** — E-Ink Secondary Screen 2026: Xteink X4, Boox, Kobo (2026-06-08)
+- **/blog/epub-3-4-spec-2026** — EPUB 3.4 Spec in 2026: What Changed and Why It Matters (2026-06-07)
+- **/blog/calibre-9-9-new-features** — Calibre 9.9 New Features: EPUB Conversion Compared (2026-06-06)
+- **/blog/calibre-cli-batch-conversion** — Calibre 9.9 CLI: Batch Convert EPUB to Kindle & Kobo (2026-06-06)
+- **/blog/migrate-kindle-library-to-epub** — Kindle Forced Retirement: Migrate to EPUB & Kobo (2026-06-06)
+- **/blog/best-free-epub-converters** — Best Free EPUB Converters 2026 — Ranked & Compared (2026-06-04)
+- **/blog/docx-to-epub** — How to Convert DOCX to EPUB without Losing Formatting (2026-06-04)
+- **/blog/epub-converter-privacy** — Is Online EPUB Converter Safe? Real Privacy Risks (2026) (2026-06-04)
+- **/blog/epub-vs-pdf-vs-mobi-vs-azw3** — EPUB 3.4 vs PDF vs MOBI: Ebook Format Guide 2026 (2026-06-04)
+- **/blog/epub-vs-pdf** — EPUB vs PDF — Which Format is Better for Reading in 2026? (2026-06-04)
+- **/blog/kindle-to-epub** — How to Convert Kindle Books to EPUB (And What You Can — and Can't — Do) (2026-06-04)
+- **/blog/pdf-to-epub** — How to Convert PDF to EPUB on Mac, Windows, and Online (2026) (2026-06-04)
 
-## Chinese Versions (中文)
-- **/blog/zh/best-free-epub-converters** — 免费 EPUB 转换工具对比
-- **/blog/zh/docx-to-epub** — DOCX 转 EPUB 格式指南
-- **/blog/zh/pdf-to-epub** — PDF 转 EPUB 指南
-- **/blog/zh/calibre-9-9-new-features** — Calibre 9.9 新功能详解
-- **/blog/zh/calibre-cli-batch-conversion** — Calibre 命令行批量转换实战
-- **/blog/zh/migrate-kindle-library-to-epub** — Kindle 淘汰后书库迁移指南
-- **/blog/zh/epub-3-4-spec-2026** — EPUB 3.4 规范 2026 新特性
+## Chinese Versions (中文) — 2 articles
+- **/blog/zh/calibre-vs-sigil-2026** — Calibre vs Sigil 2026 对比：自助出版该选哪个工具？ (2026-06-13)
+- **/blog/zh/kobo-vs-kindle-vs-pocketbook-2026** — Kobo vs Kindle vs PocketBook 2026：Kindle 淘汰后电纸书对比 (2026-06-13)
 
 ## Technical Details
 - Pure HTML/CSS/JS, no backend
 - Built with Astro, hosted on Cloudflare Pages
-- Uses mammoth.js for DOCX parsing
-- Uses JSZip for EPUB generation
+- Uses mammoth.js for DOCX parsing (bundled locally, no CDN)
+- Uses JSZip for EPUB generation (bundled locally, no CDN)
 
 ## Contact
 - Site: https://converter-epub.com
+- Email: contact@converter-epub.com

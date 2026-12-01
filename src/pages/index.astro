@@ -20,13 +20,6 @@ import Layout from '../layouts/Layout.astro';
       "priceCurrency": "USD",
       "priceValidUntil": "2027-12-31"
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "ratingCount": "127",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "screenshot": "https://converter-epub.com/og-image.png",
     "softwareVersion": "1.0"
   }
@@ -154,7 +147,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
       <div class="nav-links">
         <a href="#converter">Convert</a>
-        <a href="#features">Features</a>
+        <a href="/formats">Formats</a>
         <a href="/blog/">Blog</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
@@ -262,6 +255,7 @@ import Layout from '../layouts/Layout.astro';
         </svg>
         <h3>Conversion Complete!</h3>
         <p id="downloadFileName">your-book.epub</p>
+        <p id="imageWarning" style="display:none;color:#b45309;font-size:0.875rem;margin:0.5rem 0;"></p>
         <button id="downloadBtn" class="download-btn">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -354,6 +348,24 @@ import Layout from '../layouts/Layout.astro';
           </summary>
           <p>There's no strict limit! For the best experience, we recommend files under 50MB. Larger files may take longer to process.</p>
         </details>
+        <details class="card">
+          <summary>
+            Is converter-epub.com really free?
+            <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p>Yes, completely free with no hidden fees, no premium tiers, and no watermarks. Convert as many files as you want.</p>
+        </details>
+        <details class="card">
+          <summary>
+            How does the conversion work?
+            <svg class="faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </summary>
+          <p>Upload your file, set a title and author, and click Convert. The file is processed entirely in your browser using JavaScript — nothing is uploaded to any server.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -370,11 +382,12 @@ import Layout from '../layouts/Layout.astro';
     <p>&copy; {new Date().getFullYear()} converter-epub.com - Free Online EPUB Converter</p>
   </footer>
 
-  <!-- External Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- mammoth.js and JSZip are bundled locally (npm dependencies) — no runtime CDN, so the converter works offline once the page is loaded. -->
 
   <script>
+    import mammoth from 'mammoth';
+    import JSZip from 'jszip';
+
     // DOM Elements
     const dropZone = document.getElementById('dropZone')!;
     const fileInput = document.getElementById('fileInput') as HTMLInputElement;
@@ -392,6 +405,7 @@ import Layout from '../layouts/Layout.astro';
     const downloadSection = document.getElementById('downloadSection')!;
     const downloadBtn = document.getElementById('downloadBtn')!;
     const downloadFileName = document.getElementById('downloadFileName')!;
+    const imageWarning = document.getElementById('imageWarning')!;
     const errorSection = document.getElementById('errorSection')!;
     const errorText = document.getElementById('errorText')!;
 
@@ -418,6 +432,7 @@ import Layout from '../layouts/Layout.astro';
       convertBtn.disabled = false;
       downloadSection.classList.remove('show');
       errorSection.classList.remove('show');
+      imageWarning.style.display = 'none';
     }
 
     function resetFile() {
@@ -428,6 +443,7 @@ import Layout from '../layouts/Layout.astro';
       convertBtn.disabled = true;
       downloadSection.classList.remove('show');
       errorSection.classList.remove('show');
+      imageWarning.style.display = 'none';
       progressContainer.classList.remove('show');
     }
 
@@ -468,6 +484,7 @@ import Layout from '../layouts/Layout.astro';
       progressText.textContent = 'Reading file...';
       downloadSection.classList.remove('show');
       errorSection.classList.remove('show');
+      imageWarning.style.display = 'none';
 
       try {
         const title = bookTitle.value || 'Untitled';
@@ -482,13 +499,22 @@ import Layout from '../layouts/Layout.astro';
 
         if (ext === 'docx') {
           const arrayBuffer = await currentFile.arrayBuffer();
-          const result = await (window as any).mammoth.convertToHtml({ arrayBuffer });
+          const result = await mammoth.convertToHtml({ arrayBuffer });
           htmlContent = result.value;
+          // mammoth drops embedded images: warn instead of failing silently.
+          const docxZip = await JSZip.loadAsync(arrayBuffer);
+          const imageCount = Object.keys(docxZip.files).filter((name) => name.startsWith('word/media/') && !docxZip.files[name].dir).length;
+          if (imageCount > 0) {
+            imageWarning.textContent = `Note: this DOCX contains ${imageCount} image${imageCount > 1 ? 's' : ''}, which will not be included in the EPUB.`;
+            imageWarning.style.display = 'block';
+          }
         } else if (ext === 'html' || ext === 'htm') {
-          htmlContent = await currentFile.text();
+          // HTML5 input is not well-formed XHTML: parse it as HTML and
+          // re-serialize, so the EPUB's content.xhtml stays well-formed.
+          htmlContent = sanitizeHtmlToXhtml(await currentFile.text());
         } else if (ext === 'txt') {
           const text = await currentFile.text();
-          htmlContent = text.split('\n').map(line => `<p>${line || '&nbsp;'}</p>`).join('');
+          htmlContent = text.split('\n').map(line => `<p>${escapeXml(line) || '&nbsp;'}</p>`).join('');
         } else {
           throw new Error('Unsupported file format');
         }
@@ -528,9 +554,24 @@ import Layout from '../layouts/Layout.astro';
       URL.revokeObjectURL(url);
     });
 
+    // Convert arbitrary HTML input to well-formed XHTML fragments.
+    // DOMParser handles HTML5 syntax (<br>, unclosed tags); XMLSerializer
+    // escapes text nodes and self-closes void elements, so the result
+    // parses as XML. Script elements are stripped.
+    function sanitizeHtmlToXhtml(rawHtml: string): string {
+      const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+      doc.querySelectorAll('script').forEach((el) => el.remove());
+      const serializer = new XMLSerializer();
+      let out = '';
+      doc.body.childNodes.forEach((node) => {
+        out += serializer.serializeToString(node);
+      });
+      return out;
+    }
+
     // Create EPUB
     async function createEpub(title: string, author: string, htmlContent: string): Promise<Blob> {
-      const zip = new (window as any).JSZip();
+      const zip = new JSZip();
 
       zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
 
@@ -542,7 +583,7 @@ import Layout from '../layouts/Layout.astro';
 </container>`);
 
       const uuid = 'urn:uuid:' + crypto.randomUUID();
-      const date = new Date().toISOString().split('T')[0];
+      const date = new Date().toISOString();
 
       zip.file('OEBPS/content.opf', `<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">
