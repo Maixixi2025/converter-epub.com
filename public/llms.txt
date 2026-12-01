@@ -31,6 +31,7 @@ converter-epub.com is a free, privacy-first online EPUB converter. All file proc
 - **/blog/calibre-9-9-new-features** — Calibre 9.9 release: EPUB conversion improvements
 - **/blog/calibre-cli-batch-conversion** — Calibre CLI: batch convert EPUB to Kindle/Kobo/PDF
 - **/blog/migrate-kindle-library-to-epub** — Kindle retirement: migrate library to EPUB / Kobo / Calibre
+- **/blog/epub-3-4-final-stretch-epub-3-5-roadmap-2026** — EPUB 3.4 final stretch: roll layout, new codecs and EPUB 3.5 roadmap
 - **/blog/epub-3-4-spec-2026** — EPUB 3.4 spec 2026: what changed and why it matters
 
 ## Chinese Versions (中文)

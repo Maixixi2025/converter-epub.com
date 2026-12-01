@@ -1,0 +1,212 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = 'epub-3-4-final-stretch-epub-3-5-roadmap-2026';
+const title = 'EPUB 3.4 Final Stretch: Roll Layout, New Codecs and EPUB 3.5';
+const description = 'EPUB 3.4 is in its final stretch after TPAC Dublin: roll layouts, AVIF and JPEG XL support, and EPUBCheck 5.4. What changed and what EPUB 3.5 plans next.';
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished="2026-12-01">
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-01" />
+      <div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+        <meta itemprop="name" content="Jason Mai" />
+      </div>
+
+      <h1>EPUB 3.4 Final Stretch: Roll Layout, New Codecs and EPUB 3.5</h1>
+      <p class="meta"><time datetime="2026-12-01">Published December 1, 2026</time></p>
+
+      <p>EPUB 3.4 is now in the final stretch. At the W3C's annual Technical Plenary meeting in Dublin on October 26 and 27, 2026, the Publishing Maintenance Working Group laid out the road to publication: implementation test results are due by mid-December, with a vote to follow by the end of January 2027. At the same meeting, the group sketched the first draft of the EPUB 3.5 charter, covering everything from media overlays to manga accessibility.</p>
+
+      <p>If you make, convert, or simply read EPUBs, this is the update that decides what your files will look like for the next few years. The headline is a brand-new layout mode called roll, built for comics, webtoons, and image-heavy books. Behind it sit new image and audio codecs, a fresh version of the EPUBCheck validator, and a clearer accessibility story. Below is what was decided in Dublin, what is coming next, and what — if anything — you need to change about your EPUBs today.</p>
+
+      <h2>Where EPUB 3.4 Stands Now</h2>
+
+      <p>EPUB 3.4 is currently a Candidate Recommendation in the W3C process, which means the specification text is essentially settled and the working group is now gathering proof that reading systems actually implement it. That proof comes from a test suite, and the Dublin meeting was largely about closing the gaps in it. The only genuinely new feature in 3.4, the roll layout, has already received its first test results. For other parts of the spec, the group is considering reusing earlier test results from Apple Books and Google Play Books, whose reading systems have not changed much recently, while newer or faster-moving implementations will go through fresh test runs. Our <a href="/blog/epub-3-4-spec-2026/">earlier overview of the EPUB 3.4 specification</a> covers the individual changes in detail; this article focuses on what happened after it.</p>
+
+      <p>The timetable is tight but concrete. With the working group's current charter ending in February 2027, the goal is to collect the remaining implementation results by mid-December and complete the vote by the end of January. EDRLab, the European digital reading lab, plans to test the different variants of its Thorium Reader in early December, so Thorium users will know exactly where that reader stands. On the ISO side, EPUB 3.4 has moved through the standardisation process without any comments so far, and an upcoming ISO meeting will decide the next steps.</p>
+
+      <p>One honest note from the Dublin discussions: today's testing checks whether reading systems support a feature, not whether content producers actually use it. Measuring the content side would need a different kind of test suite, but it would tell reading-system developers something they genuinely need to know — whether supporting a given feature is worth their time and investment.</p>
+
+      <h2>Roll Layouts: The One Genuinely New Feature</h2>
+
+      <p>Until now, EPUB has offered two layout modes: reflowable text that adapts to the screen, and fixed layout pages that look the same everywhere. Roll adds a third. As the W3C explained when it <a href="https://www.w3.org/blog/2026/were-on-a-roll-epub-3-4-is-coming/">announced EPUB 3.4</a>, roll is a new value of the <code>rendition:layout</code> property. It tells the reading system to render each spine item at the full width of the viewport, one after another, with no gaps between them — a continuous vertical scroll, like a webtoon or a long social-media thread.</p>
+
+      <p>Roll only works with fixed-layout documents, and it cannot be combined with other fixed-layout rendering options such as <code>rendition:page-spread</code> or spine-level layout overrides. The W3C's announcement included a roll-layout demo from member Kadokawa running on its Publus reader, showing the format working for the kind of long, image-led content that fixed-layout EPUBs have always handled awkwardly.</p>
+
+      <p>The use case is clearest for comics, manga, and webtoons, where readers expect to scroll rather than turn pages. But roll also matters for any image-heavy publication — illustrated children's books, cookbooks, photo essays — where a continuous scroll feels more natural than a paginated spread. If you publish that kind of content, roll is the feature to watch, and the EPUB 3.5 work already plans to evolve it further, including multi-story and multi-chapter roll content. For background on how fixed layout differs from reflowable EPUB, see our <a href="/blog/epub-vs-pdf-vs-mobi-vs-azw3/">EPUB vs PDF vs MOBI vs AZW3 comparison</a>.</p>
+
+      <h2>New Codecs and Formats in EPUB 3.4</h2>
+
+      <p>Beyond roll, EPUB 3.4 is mostly a modernisation release: it adds the media formats that publishers and reading systems already use elsewhere on the web, and retires a few things that have outlived their usefulness.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>What changed</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>New image codecs</td>
+            <td>AVIF and JPEG XL join the list of supported content types, alongside the existing formats</td>
+          </tr>
+          <tr>
+            <td>New audio codecs</td>
+            <td>OPUS and AAC for MP4 audio, useful for audiobooks and read-along content</td>
+          </tr>
+          <tr>
+            <td>Font obfuscation</td>
+            <td>Marked outdated; the spec now recommends modern font formats such as WOFF2 instead</td>
+          </tr>
+          <tr>
+            <td>Accessibility metadata</td>
+            <td>New <code>a11y:contactEmail</code> property, so readers can reach the publisher about accessibility issues</td>
+          </tr>
+          <tr>
+            <td>Document roles</td>
+            <td>New DPUB ARIA roles <code>doc-pageheader</code> and <code>doc-pagefooter</code> for running heads and footers</td>
+          </tr>
+          <tr>
+            <td>Accessibility spec</td>
+            <td>EPUB Accessibility updated to version 1.2 as part of the 3.4 package</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The codec additions are the most immediately practical change. AVIF and JPEG XL compress images far better than JPEG at the same quality, which means smaller EPUB files and sharper covers and illustrations — particularly valuable on e-ink readers with limited storage. OPUS gives audiobooks and embedded audio the same efficiency gain. Note that support still depends on the reading system: a codec being in the spec does not mean every reader renders it yet, so check your target devices before rebuilding a library around the new formats. Kindle's own AVIF support is a separate story, covered in our <a href="/blog/kindle-avif-epub-3-3-2026/">Kindle AVIF and EPUB 3.3 guide</a>.</p>
+
+      <p>The retirement of font obfuscation deserves a mention for anyone maintaining older EPUBs. The technique, which scrambled embedded fonts as a weak form of protection, relies on encryption features the spec no longer recommends. If you still ship obfuscated fonts, the modern replacement is WOFF2, which compresses better and works everywhere. Our <a href="/blog/epub-3-4-encryption-encryptedkey-optional-2026/">EPUB 3.4 encryption guide</a> covers the related changes to the encryption side of the format.</p>
+
+      <h2>EPUBCheck 5.4.0: How to Verify Your Files</h2>
+
+      <p>A specification is only as good as its validator, and EPUB 3.4 ships with one: EPUBCheck version 5.4.0 has been released with the requirements for the new spec built in. It checks conformance against EPUB 3.4, including the new content types — AVIF, JPEG XL, OPUS, and AAC — as well as support for the new <code>a11y:contactEmail</code> metadata property and the new document roles.</p>
+
+      <p>If you produce EPUBs, running EPUBCheck 5.4.0 over your files is the fastest way to find out whether they conform to 3.4 or still carry something the new spec has moved on from. The practical steps are simple: download the latest EPUBCheck release from the W3C's EPUBCheck project, run it against your EPUB file, and work through any errors it reports before publishing. Validating matters more than usual right now, because reading systems are updating to the new spec at different speeds — a file that passes EPUBCheck 5.4.0 is a file you can defend on any of them.</p>
+
+      <h2>What EPUB 3.5 Is Already Planning</h2>
+
+      <p>EPUB 3.4 is not finished yet, and the working group is already drafting the charter for EPUB 3.5. The draft charter is being finalised now, with a review due in December 2026, and it is still open to feedback from publishers, reading-system developers, producers, and libraries. The headlines in the draft scope are:</p>
+
+      <h3>Media Overlays, Revisited</h3>
+      <p>Media Overlays — the feature that synchronises text with narration in read-along books — are due for an update via an extension of SMIL, with the door left open to additions such as WebVTT. The Synchronized Media Community Group has already gathered 14 use cases for a major revision, covering sign-language video, multiple playback granularities, and seamless switching between audio tracks, screen readers, and braille output. Because this work extends beyond EPUB itself, browser-supported solutions such as WebVTT are also being explored.</p>
+
+      <h3>Full-Bleed Images and Fixed Layout</h3>
+      <p>The charter proposes a better way to handle full-bleed and page-fitting images — covers, light novels, and image-heavy publications — without breaking reflowable layouts. The group agreed that reading systems need an explicit signal when a spine item consists primarily of an image; fallback images remain an option, but they introduce misuse risks, so this stays an open topic for the charter period. Accessibility of fixed layout and roll is also on the agenda, which may include normative changes to the spec itself.</p>
+
+      <h3>Everything Else on the Table</h3>
+      <p>Further evolution of roll, such as multi-story or multi-chapter content, is planned, along with a review of the metadata set — how it is used and what needs to change — and a clean-up of terminology across the specifications. Mature ideas can also be incubated with Community Group task forces, so they can fast-track into the Working Group without waiting for the next charter. One notable decision: EPUB CFI, the canonical fragment identifier used by some reading systems internally, will not be advanced as a Recommendation-track item. There is little momentum or sponsorship behind standardising it, and alternative approaches now offer better exchange between systems.</p>
+
+      <h2>EPUB Annotations and the Manga Question</h2>
+
+      <p>Two threads from Dublin matter beyond the core spec. The first is EPUB Annotations, the draft standard for shareable highlights and notes. The draft is now stable, relying primarily on text-fragment selectors, and the Dublin discussions focused on its remaining structural questions: annotation sets should be transformable into human-readable documents so they stay useful if access to the publication is lost, and reading systems should get optional context details such as chapter titles and progression values. The next step is testing, which needs at least two interoperating reading systems and further implementer engagement. Notably, the group highlighted an active community around self-hosted reading and synchronisation — including projects like KOReader and Calibre — as valuable opportunities for future implementation partnerships. For KOReader's current EPUB handling, see our <a href="/blog/koreader-zen-ui-epub-2026/">KOReader Zen UI guide</a>.</p>
+
+      <p>The second thread is visual narratives. The Japan Digital Publishers Federation presented its work on manga accessibility, including a proof of concept that uses AI to generate story-focused descriptions and multi-voice audio. The presentation also laid out the gaps: SVG-wrapped images in comics lack usable alternative-text support in reading systems, speech-bubble order is hard to map across double-page spreads, and there is no standard way to reference an individual panel. The honest assessment is that long page-level alternative text is not enough — accessible comics need real text, semantic structure, and defined reading orders. Progress is likely to come incrementally, first for adapted content in specialised libraries, then for mainstream interactive experiences.</p>
+
+      <h2>What This Means for Your EPUBs</h2>
+
+      <p>For most readers, nothing changes today: your existing EPUBs will keep working, and EPUB 3.4 is a backward-compatible, incremental release. But if you make or convert EPUBs, the Dublin outcome gives you a concrete checklist for the months ahead.</p>
+
+      <ol>
+        <li><strong>Validate with EPUBCheck 5.4.0.</strong> Run your files through the new validator and fix what it flags, especially anything related to the new content types or deprecated features.</li>
+        <li><strong>Stop using font obfuscation.</strong> Switch embedded fonts to WOFF2, which the spec now recommends and every modern reading system supports.</li>
+        <li><strong>Consider AVIF or JPEG XL for new image-heavy books.</strong> The compression gains are real, but confirm your target reading systems support the codec before committing a whole catalogue.</li>
+        <li><strong>Add an accessibility contact email.</strong> The new <code>a11y:contactEmail</code> metadata field is a one-line addition that gives readers a way to report accessibility problems directly to you. Our <a href="/blog/calibre-9-18-accessibility-koreader-opds-2026/">Calibre 9.18 accessibility guide</a> covers the tooling side of making EPUBs more accessible.</li>
+        <li><strong>Watch roll if you publish comics or webtoons.</strong> The layout is new, reading-system support is just beginning, and EPUB 3.5 will extend it — but it is the first EPUB feature designed for scroll-first visual storytelling, and it is worth testing with a pilot title.</li>
+        <li><strong>Keep an eye on the December review.</strong> The EPUB 3.5 draft charter is open to feedback until its December review. If you have a use case the charter misses, that is the moment to raise it.</li>
+      </ol>
+
+      <h2>Timeline at a Glance</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Milestone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>October 12, 2026</td>
+            <td>W3C announces EPUB 3.4, including roll layouts and new codecs</td>
+          </tr>
+          <tr>
+            <td>October 26–27, 2026</td>
+            <td>Publishing Maintenance Working Group meets at TPAC in Dublin</td>
+          </tr>
+          <tr>
+            <td>Early December 2026</td>
+            <td>EDRLab tests Thorium Reader variants against EPUB 3.4</td>
+          </tr>
+          <tr>
+            <td>December 2026</td>
+            <td>EPUB 3.5 draft charter review; test results due by mid-December</td>
+          </tr>
+          <tr>
+            <td>End of January 2027</td>
+            <td>Vote to complete EPUB 3.4</td>
+          </tr>
+          <tr>
+            <td>February 2027</td>
+            <td>Current working-group charter ends</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>EPUB moves slowly by design — it is a standard, not a product launch — but the Dublin meeting makes the direction clear. Roll layouts open the format to scroll-first visual storytelling, new codecs shrink files without losing quality, and the 3.5 charter puts accessibility and synchronised media at the centre of the next round. The best time to prepare is while the ink is still drying: validate your files, drop the deprecated features, and test the new ones on a title or two before they become the default.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is the roll layout in EPUB 3.4?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Roll is a new value of the rendition:layout property in EPUB 3.4. It tells the reading system to render each spine item at the full width of the viewport, one after another with no gaps, producing a continuous vertical scroll. It only works with fixed-layout documents and is designed for comics, webtoons, and other image-led content where scrolling feels more natural than turning pages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">When will EPUB 3.4 be final?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>EPUB 3.4 is currently a Candidate Recommendation at the W3C. After the Publishing Maintenance Working Group met in Dublin in late October 2026, the plan is to gather the remaining implementation test results by mid-December 2026 and complete the vote by the end of January 2027. The working group's current charter ends in February 2027.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Which new codecs does EPUB 3.4 add?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>EPUB 3.4 adds AVIF and JPEG XL as supported image formats and OPUS and AAC as supported audio codecs for MP4. These compress better than the older formats, so EPUB files can be smaller without losing quality. Support still depends on the reading system, so check your target devices before rebuilding a library around the new codecs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is EPUBCheck 5.4.0?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>EPUBCheck 5.4.0 is the validator released alongside EPUB 3.4. It checks EPUB files for conformance against the new specification, including the newly added content types such as AVIF, JPEG XL, OPUS, and AAC, plus the new accessibility contact-email metadata and document roles. Running it over your files is the fastest way to confirm they conform to EPUB 3.4.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Do I need to change my existing EPUB files for EPUB 3.4?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>No. EPUB 3.4 is a backward-compatible, incremental release, so existing EPUBs keep working as they are. The changes worth acting on are for new files: validate with EPUBCheck 5.4.0, replace obfuscated fonts with WOFF2, consider AVIF or JPEG XL for image-heavy books, and add an accessibility contact email. Roll layouts are opt-in and only relevant if you publish fixed-layout visual content.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>
