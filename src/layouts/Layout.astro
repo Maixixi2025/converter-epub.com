@@ -97,7 +97,7 @@ if (ogType === 'article' && datePublished) {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://converter-epub.com/og-image.png" />
     <meta name="twitter:site" content="@converter_epub" />
-    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/global.css?v=2" />
     {jsonLd.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
