@@ -494,7 +494,7 @@ import Layout from '../layouts/Layout.astro';
           htmlContent = sanitizeHtmlToXhtml(await currentFile.text());
         } else if (ext === 'txt') {
           const text = await currentFile.text();
-          htmlContent = text.split('\n').map(line => `<p>${escapeXml(line) || '&nbsp;'}</p>`).join('');
+          htmlContent = text.split('\n').map(line => `<p>${escapeXml(line) || '&#160;'}</p>`).join('');
         } else {
           throw new Error('Unsupported file format');
         }
