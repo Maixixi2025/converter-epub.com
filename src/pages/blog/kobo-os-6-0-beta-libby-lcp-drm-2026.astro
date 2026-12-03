@@ -1,0 +1,226 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = 'kobo-os-6-0-beta-libby-lcp-drm-2026';
+const title = 'Kobo OS 6.0 Beta: Libby, LCP DRM and the New EPUB Renderer';
+const description = 'Kobo OS 6.0 beta adds Libby with six library cards, LCP DRM support and a new EPUB renderer. What changed, what was removed, and whether to update now.';
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished="2026-12-03">
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-03" />
+      <div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+        <meta itemprop="name" content="Jason Mai" />
+      </div>
+
+      <h1>Kobo OS 6.0 Beta: Libby, LCP DRM and the New EPUB Renderer</h1>
+      <p class="meta"><time datetime="2026-12-03">Published December 3, 2026</time></p>
+
+      <p>Kobo OS 6.0 is the biggest firmware update Kobo has shipped in years, and it is still an opt-in beta. The headline changes are easy to list: Libby replaces OverDrive with support for up to six library cards, Readium LCP DRM EPUBs finally open on the device, Adobe DRM books can be signed in directly on the reader, and a new rendering engine changes how EPUB pages are laid out. Behind those headlines sits Kobo Stack, the paid cloud-sync subscription, and a list of removed features that will annoy some long-time users.</p>
+
+      <p>The update first appeared as firmware 6.0.279225 on November 5, 2026, and Kobo is rolling it out in phases, so not every eligible device sees the prompt at the same time. This article covers what is actually in the beta, which devices get it, the data-loss bug that hit early updaters, and whether you should install it now or wait for the stable release.</p>
+
+      <h2>What Kobo OS 6.0 Is — and Is Not</h2>
+
+      <p>Kobo describes 6.0+ as beta software: the full feature set is available, but the software is still being tested and refined from user feedback, and opting in is entirely voluntary. If you do not opt in, your reader stays on the 4.x line — our <a href="/blog/kobo-firmware-4-46-bookstore-fix-2026/">Kobo firmware 4.46 guide</a> covers the last stable release, which brought the bookstore fix and the StoryGraph integration.</p>
+
+      <p>The first update to the 6.0 beta is a one-time platform overhaul, so the download is larger and takes longer than a normal update. Kobo is rolling the beta out in stages by country, and the first devices to get it are the Kobo Libra Colour, the Kobo Clara Colour, and the Kobo Clara BW; launch coverage also lists the Elipsa 2E. Older models are not covered yet — Kobo says only that it is evaluating whether they can be supported later. If your model is not on the list, there is nothing to install yet, and no sideloading trick will change that.</p>
+
+      <h2>Libby Replaces OverDrive, With Up to Six Library Cards</h2>
+
+      <p>The change most readers will notice first is in the library section. OverDrive is gone, replaced by Libby, and the new sign-in works differently in a way that matters: you can now link up to six library cards to your Kobo account, and the cards are linked to the account rather than to a single e-reader. Borrowed books, holds, renewals, and returns all work from the device, and a card linked on one reader follows you to your other Kobo devices and apps.</p>
+
+      <p>There is one catch, and Kobo is explicit about it. After updating, you must sign in to Libby again to see the books you borrowed — your old OverDrive link does not carry over. The re-linking happens at kobo.com/librarycards, and the rest of the sign-in flow completes in a web browser. Libby is available only in select regions, so check Kobo's help pages for your country before assuming the feature will appear. For background on how Kobo's library borrowing worked before this change, see our <a href="/blog/libby-library-ebooks-ereader-2026/">Libby library ebooks guide</a>.</p>
+
+      <h2>Readium LCP DRM and Adobe DRM Sign-In</h2>
+
+      <p>For EPUB readers, the most consequential addition in 6.0 is support for Readium LCP DRM. If you borrow or buy LCP-protected EPUBs from a library or another ebook provider, you can now add them to your Kobo e-reader over USB or through the browser. The first time you open an LCP EPUB, the device may ask for a passphrase; passphrases are stored locally on the reader and tried automatically for later books, and you can clear them under More &gt; Settings &gt; Accounts &gt; LCP data &gt; Clear.</p>
+
+      <p>Adobe DRM gets a similar quality-of-life fix. Instead of authorising the device through Adobe Digital Editions on a computer, you can now sign in to your Adobe account directly on the e-reader, then add Adobe DRM license files (.ascm) and open the books from My Books. Together, the two changes mean a stock Kobo can now open the two most common DRM-protected EPUB formats without a desktop computer in the loop — something that previously pushed many users toward KOReader. For the broader picture of how Kobo handles EPUB files, see our <a href="/blog/kobo-vs-kindle-vs-pocketbook-2026/">Kobo vs Kindle vs PocketBook comparison</a>.</p>
+
+      <h2>A New EPUB Renderer, and What It Changes on the Page</h2>
+
+      <p>Version 6.0 introduces a new renderer for displaying ebooks. Kobo warns that it may slightly change the layout of pages for books already on the device — line breaks and page counts can shift, which is worth knowing if you have annotations anchored to specific pages. The Kobo Clara Colour and Clara BW also get a new renderer for DRM-free PDFs.</p>
+
+      <p>Accessibility gets a real upgrade in the same release. Large Print Mode now goes up to 200%, and the update adds a clock you can display while reading, quicker notebook and folder creation, and lower stylus latency on pen-enabled models. Wi-Fi Protected Setup (WPS) lets you join a network without typing a password, and Wi-Fi and Bluetooth can now be switched off separately.</p>
+
+      <h2>Kobo Stack, Briefly</h2>
+
+      <p>Kobo Stack is the paid subscription that sits on top of 6.0: it uploads your own EPUBs and PDFs to Kobo Cloud — by email to a personal Stack address or by drag and drop on kobo.com — and syncs them, with reading progress, highlights, and annotations, across Kobo devices and apps. Files up to 200 MB are supported, and subscribers get exclusive journaling workbooks plus an extended warranty. Pricing varies by region: C$3.99 a month in Canada, £2.99 in the UK, and $2.99 in the US, with a 90-day free trial. After cancellation, your files stay in your account for 60 days. We covered Stack in detail separately — see our <a href="/blog/kobo-stack-send-to-kobo-paid-sync-2026/">Kobo Stack pricing and Send to Kobo guide</a> — so this article treats it as one component of 6.0 rather than repeating the full breakdown. The free alternative remains USB sideloading, and for the equivalent Amazon workflow, see our <a href="/blog/epub-to-kindle-formatting-2026/">EPUB to Kindle formatting guide</a>.</p>
+
+      <h2>What Was Removed</h2>
+
+      <p>Every major rewrite takes something away, and 6.0 is no exception. Kobo lists the following as removed or degraded in the beta:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Removed or changed</th>
+            <th>What happens instead</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reading awards and activity tracking</td>
+            <td>Gone from the Activity section; Kobo points users to its StoryGraph integration</td>
+          </tr>
+          <tr>
+            <td>Pinch-to-zoom for font size</td>
+            <td>Removed; Kobo says it may return once performance allows</td>
+          </tr>
+          <tr>
+            <td>Fast page turning by holding a button or screen corner</td>
+            <td>Removed; may return once performance allows</td>
+          </tr>
+          <tr>
+            <td>Sketchpad and games</td>
+            <td>Removed (earlier beta features)</td>
+          </tr>
+          <tr>
+            <td>Sideloaded RTF and HTML files</td>
+            <td>No longer supported; convert them to EPUB first</td>
+          </tr>
+          <tr>
+            <td>MOBI files</td>
+            <td>May have problems; EPUB is the safe choice</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The RTF and HTML change is the one that bites EPUB users most directly. If your library includes side-loaded files in those formats, convert them before updating — Calibre handles both, and our <a href="/blog/calibre-9-18-accessibility-koreader-opds-2026/">Calibre 9.18 guide</a> covers the current conversion tooling. The removal of activity tracking is a smaller loss, but it is a real one for readers who liked Kobo's built-in reading stats; the StoryGraph integration Kobo points to instead is covered in our <a href="/blog/kobo-storygraph-integration-2026/">Kobo StoryGraph integration guide</a>.</p>
+
+      <h2>The Data-Loss Bug Early Updaters Hit</h2>
+
+      <p>This is the section to read before you tap Update. After updating to some 6.0+ beta versions — specifically 5.18.270971 and 6.0.274403 — some customers reported books, reading stats, notes, and other content going missing from their e-readers. Kobo's help pages confirm the bug and say the fix shipped in Kobo OS 6.0.2, software version 6.0.276679, an optional beta update that recovers reading stats, My Words, and sideloaded books. The current release, 6.0.279225, includes those fixes and more.</p>
+
+      <p>Two honest caveats remain. First, highlights and notes that were lost on sideloaded books are not recovered by 6.0.276679 — Kobo says it is working on a fix for a future update, with no date announced. Second, if you do hit the problem, Kobo's advice is firm: do not roll back to an older software version, do not factory reset, and do not sign out of your Kobo account. Rolling back deletes data stored only on the device, including sideloaded books, annotations, highlights, and reading stats, and Kobo says it has no backup to restore it from. Back up your sideloaded books to a computer before updating — the five minutes it takes is the cheapest insurance against a beta bug.</p>
+
+      <h2>Should You Update Now?</h2>
+
+      <p>The answer depends on what you read and how you read it. Update now if you borrow from multiple libraries — six Libby cards on one account is the single best reason to install 6.0 — or if you have LCP or Adobe DRM EPUBs that previously needed a computer to open. The new renderer and accessibility improvements are genuine, and the 6.0.279225 release has the data-loss fix in it.</p>
+
+      <p>Wait if your library leans on sideloaded RTF, HTML, or MOBI files, if you rely on Kobo's activity tracking and reading awards, or if your annotations on sideloaded books are irreplaceable — the recovery for those is still pending. And if your model is not among the first four, the question is moot for now: the beta is staged, and older Kobos may never get it.</p>
+
+      <ol>
+        <li><strong>Back up first.</strong> Copy your sideloaded books and, if possible, your annotations to a computer before touching the update.</li>
+        <li><strong>Check for the update.</strong> On the device, go to More &gt; Settings &gt; Device Information &gt; Check for updates. If nothing appears, the staged rollout has not reached you yet.</li>
+        <li><strong>Re-link Libby.</strong> After updating, sign in to Libby again at kobo.com/librarycards so your borrowed books reappear.</li>
+        <li><strong>Re-check your page layout.</strong> The new renderer can shift pagination slightly; spot-check a book you are mid-way through before assuming your place is exact.</li>
+        <li><strong>Convert legacy files.</strong> Turn any RTF, HTML, or MOBI files into EPUB before updating, since 6.0 drops or degrades support for them.</li>
+      </ol>
+
+      <h2>Kobo OS 6.0 vs 4.46 at a Glance</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Kobo OS 4.46 (stable)</th>
+            <th>Kobo OS 6.0 (beta)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Library borrowing</td>
+            <td>OverDrive, one card per device</td>
+            <td>Libby, up to 6 cards per account</td>
+          </tr>
+          <tr>
+            <td>LCP DRM EPUBs</td>
+            <td>Not supported</td>
+            <td>Supported via USB or browser</td>
+          </tr>
+          <tr>
+            <td>Adobe DRM sign-in</td>
+            <td>Via Adobe Digital Editions on a computer</td>
+            <td>On the e-reader itself</td>
+          </tr>
+          <tr>
+            <td>Cloud sync of own files</td>
+            <td>Not available</td>
+            <td>Via paid Kobo Stack subscription</td>
+          </tr>
+          <tr>
+            <td>EPUB renderer</td>
+            <td>Previous renderer</td>
+            <td>New renderer; pagination may shift slightly</td>
+          </tr>
+          <tr>
+            <td>Large Print Mode</td>
+            <td>Standard range</td>
+            <td>Up to 200%</td>
+          </tr>
+          <tr>
+            <td>RTF / HTML sideloading</td>
+            <td>Supported</td>
+            <td>No longer supported</td>
+          </tr>
+          <tr>
+            <td>Reading awards / activity tracking</td>
+            <td>Present</td>
+            <td>Removed; StoryGraph instead</td>
+          </tr>
+          <tr>
+            <td>Availability</td>
+            <td>Stable, all supported models</td>
+            <td>Opt-in beta; Libra Colour, Clara Colour, Clara BW, Elipsa 2E first</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Kobo OS 6.0 is a genuine generational update rather than a routine patch: it modernises library borrowing, opens the two DRM formats EPUB readers actually encounter, and finally gives Kobo a cloud story for personal files — at a price, and with a few features sacrificed along the way. If you install it, do it with a backup and with your eyes open about the beta status. If you wait, you lose nothing: 4.46 keeps working, and the stable 6.0 release will arrive with the same features and, presumably, fewer surprises.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Which Kobo models get the 6.0 beta?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>The beta first reached the Kobo Libra Colour, the Kobo Clara Colour, and the Kobo Clara BW, with the Elipsa 2E also listed in launch coverage. The rollout is staged by country, so eligible devices may not see the update prompt immediately. Older models are not covered yet, and Kobo says only that it is evaluating whether they can be supported later.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Do I have to pay to use Libby with multiple library cards?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>No. Linking up to six library cards through Libby is part of the free 6.0 firmware, not part of the paid Kobo Stack subscription. You do need to sign in to Libby again after updating, at kobo.com/librarycards, because the old OverDrive link does not carry over. Kobo Stack only charges for cloud upload and sync of your own files, plus workbooks and the extended warranty.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can Kobo OS 6.0 open LCP DRM EPUBs?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. Kobo OS 6.0 adds support for Readium LCP DRM EPUBs, which can be added over USB or through the browser. The first time you open one, the device may ask for a passphrase; passphrases are stored locally on the reader and tried automatically afterwards. You can clear saved passphrases under More, Settings, Accounts, LCP data, Clear.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Is it safe to install the Kobo 6.0 beta?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>It is safer now than at launch. Early beta versions caused some customers to lose books, reading stats, and notes; the fix shipped in Kobo OS 6.0.2 (version 6.0.276679), and the current release 6.0.279225 includes it. Highlights and notes lost on sideloaded books are still not recovered, and Kobo has not announced a date for that fix. Back up your sideloaded books before updating, and do not roll back, factory reset, or sign out if something goes wrong.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What file formats does Kobo OS 6.0 drop?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Sideloaded RTF and HTML files are no longer supported in the 6.0 beta, and MOBI files may have problems. EPUB is the safe choice — convert legacy files to EPUB before updating. PDF, EPUB, and LCP EPUB remain supported, including for upload through the paid Kobo Stack cloud sync, with a 200 MB per-file limit.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>
