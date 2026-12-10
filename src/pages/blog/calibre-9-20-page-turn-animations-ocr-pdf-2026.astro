@@ -1,0 +1,173 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = 'calibre-9-20-page-turn-animations-ocr-pdf-2026';
+const title = 'Calibre 9.20: Page-Turn Animations, OCR PDFs and a Faster Engine';
+const description = 'Calibre 9.20 adds page-turn animations, OCR PDF support and native Word footnotes, on a CSS engine up to 100x faster. What changed and whether to upgrade now.';
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished="2026-12-05">
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-05" />
+      <div itemprop="author" itemscope itemtype="https://schema.org/Person" style="display:none">
+        <meta itemprop="name" content="Jason Mai" />
+      </div>
+
+      <h1>Calibre 9.20: Page-Turn Animations, OCR PDFs and a Faster Engine</h1>
+      <p class="meta"><time datetime="2026-12-05">Published December 5, 2026</time></p>
+
+      <p>Calibre 9.20 arrived on December 4, 2026, just two weeks after 9.19, and it is one of the more substantial point releases in the 9.x line. The headline features are visible the moment you open a book: optional page-turn animations in the e-book viewer, including a page-curl effect that mimics a paper book. Underneath, the release reworks how calibre handles PDFs — searchable OCR PDFs finally convert properly, and a new image-based engine covers scanned documents that have no text at all. A new CSS library, up to one hundred times faster than the old one, and a bump to Qt 6.12.1 round out the engine changes, while DOCX export gains native Word footnotes and endnotes.</p>
+
+      <p>There is one catch worth knowing before you click update: on Linux, calibre 9.20 now requires glibc 2.38 or newer, which rules out the official binaries on some older distributions. This article walks through what actually changed, what it means for your EPUB and PDF workflows, and whether you should upgrade now.</p>
+
+      <h2>Page-Turn Animations in the E-book Viewer</h2>
+
+      <p>The most eye-catching change in 9.20 is also the most optional. In paged mode, the e-book viewer can now animate page turns: slide, cover, and fade animations are available in both the desktop viewer and the Content server, and the desktop viewer additionally offers a page-curl animation that curls the page over like the page of a paper book. If you read in the viewer rather than on a dedicated e-reader, this is the first time calibre's reading experience feels deliberately designed to look like turning pages, rather than simply swapping them.</p>
+
+      <p>Animations are optional, so readers who prefer instant page changes lose nothing. They sit alongside smaller viewer improvements in the same release: a sleep timer for Read aloud, the ability to open large tables in a popup by right-clicking them (useful when a table is cut off in paged mode), navigation to a specific percentage of the book, and the display of accessibility information declared in EPUB files. Bookmarks can now be sorted by position or date in both the viewer and the Content server. If you self-host your library, see our <a href="/blog/calibre-content-server-self-host-2026/">calibre Content server self-hosting guide</a> — the animations and bookmark sorting work there too.</p>
+
+      <h2>OCR PDFs Finally Convert Properly</h2>
+
+      <p>For anyone converting PDFs to EPUB, 9.20 fixes a long-standing annoyance. Searchable PDFs created by OCR programs such as ABBYY FineReader and OCRmyPDF are now handled properly: the invisible text layer over the scanned pages is used, instead of calibre producing an empty book. Conversion of such PDFs is also much faster, because their images are no longer extracted, and pages shifted by the OCR program are aligned so that paragraphs are joined correctly. If you have a shelf of scanned books that you OCR'd and then gave up converting, this is the release to retry them with. For the general workflow, see our <a href="/blog/pdf-to-epub/">PDF to EPUB conversion guide</a>.</p>
+
+      <p>There is a second PDF change for the harder cases. A new "images" PDF input engine turns every page into an image, which is useful for scanned PDFs without any text layer, or PDFs whose text extraction gives poor results. The trade-off is obvious — an image-based EPUB has no selectable or searchable text — but for a badly scanned document where text extraction produced garbage, a clean image-per-page conversion is often the better outcome. The same release also improves joining of words split over two lines during conversion, using the spelling dictionary and handling languages that repeat the hyphen on the next line.</p>
+
+      <h2>A CSS Engine Up to 100 Times Faster</h2>
+
+      <p>The least visible change may matter most over time. Calibre 9.20 switches to a new CSS library that the developer says is up to one hundred times faster, with support for modern CSS features like nested rules and level 4 selectors. In practice, that means EPUBs with heavy or complex stylesheets should render and convert noticeably faster, and stylesheets using modern CSS that the old engine mishandled now work as their authors intended.</p>
+
+      <p>The engine change arrives with Qt 6.12.1, the framework calibre ships with, and it pairs with a smaller but welcome fix: generating covers for EPUB files without a cover image is now faster. That matters if you import large batches of coverless books — see our <a href="/blog/calibre-9-14-ai-cover-generator-2026/">Calibre 9.14 AI cover generator guide</a> for what calibre can do with covers once they exist. The release also fixes several rendering bugs, including some MathML formulas failing to render and page turns drifting in paged mode for vertical-writing books.</p>
+
+      <h2>DOCX Export Gets Real Footnotes</h2>
+
+      <p>If you send EPUBs to Word, 9.20 removes a formatting wart. DOCX output now converts footnotes and endnotes into native Word footnotes and endnotes, instead of flattening them into body text. The same release fixes a related bug where vertical alignment on table cells and block elements caused their text to become superscript in DOCX output. For authors who round-trip a manuscript between EPUB and Word — editing in Sigil, converting in calibre, proofing in Word — the output is now much closer to what a reader expects. Our <a href="/blog/calibre-vs-sigil-2026/">Calibre vs Sigil comparison</a> covers where each tool fits in that workflow.</p>
+
+      <p>Library management gets a small but practical improvement too. When you add a book that duplicates one already in your library, the Duplicate found dialog now lets you update the existing book with the files from the incoming book, instead of forcing you to choose between keeping the old copy or adding a second one. The Polish Books tool gains a new action to clean up book internals: it fixes HTML, removes unused images, fixes errors, and beautifies all files. And the viewer now remembers the last used profile and lets you save the current settings back to it, so a reading setup you tuned once stays tuned.</p>
+
+      <h2>The Linux Catch: glibc 2.38 Required</h2>
+
+      <p>The one change that can actually block an upgrade is on Linux. Calibre 9.20 now requires glibc 2.38 or newer and libstdc++ with the GLIBCXX_3.4.32 symbol. In practice, that means the official binaries will not run on older long-term-support distributions — Ubuntu 22.04 ships glibc 2.35 and Debian 12 ships glibc 2.36, so both fall below the bar, while Ubuntu 24.04 and Debian 13 are fine. If you are on an affected distribution, check first with <code>ldd --version</code> before upgrading; if your glibc is too old, either stay on 9.19 for now or upgrade your distribution rather than fighting the binary.</p>
+
+      <p>Windows and macOS users are unaffected by this change, apart from a macOS-specific fix for calibre failing to start when installed in a folder whose path contains non-ASCII characters. The MTP driver is also more robust when uploading large files on Windows, and shows progress while individual books upload.</p>
+
+      <h2>Calibre 9.20 vs 9.19 at a Glance</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Calibre 9.19 (Nov 21, 2026)</th>
+            <th>Calibre 9.20 (Dec 4, 2026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>E-book viewer</td>
+            <td>Accessibility improvements, search current chapter</td>
+            <td>Page-turn animations, sleep timer, table popups, go to percentage</td>
+          </tr>
+          <tr>
+            <td>PDF input</td>
+            <td>Better paragraph, heading and column detection</td>
+            <td>Searchable OCR PDFs supported; new image-based engine</td>
+          </tr>
+          <tr>
+            <td>Editing</td>
+            <td>Grammar checking with local neural rewrites</td>
+            <td>Polish Books cleanup action for book internals</td>
+          </tr>
+          <tr>
+            <td>DOCX output</td>
+            <td>No change</td>
+            <td>Native Word footnotes and endnotes</td>
+          </tr>
+          <tr>
+            <td>Rendering engine</td>
+            <td>Old CSS library</td>
+            <td>New CSS library, up to 100x faster; Qt 6.12.1</td>
+          </tr>
+          <tr>
+            <td>Content server</td>
+            <td>Metadata and cover downloads in editor</td>
+            <td>Animations, bookmark sorting, login and cache fixes</td>
+          </tr>
+          <tr>
+            <td>Linux requirement</td>
+            <td>Older glibc accepted</td>
+            <td>glibc 2.38+ and libstdc++ GLIBCXX_3.4.32 required</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>The two releases complement each other rather than overlap: 9.19 was the editing release, with grammar checking and the accessibility tooling in the editor — covered in our <a href="/blog/calibre-9-18-accessibility-koreader-opds-2026/">Calibre 9.18 accessibility guide</a> for the tooling that led into it — while 9.20 is the reading and conversion release. If you skipped 9.19, upgrading straight to 9.20 picks up both sets of changes at once.</p>
+
+      <h2>Should You Upgrade?</h2>
+
+      <p>Upgrade now if you read in calibre's viewer, convert OCR'd PDFs, or export to DOCX — those three groups get the clearest wins. The page animations are cosmetic but genuinely pleasant, the OCR PDF fix rescues a whole class of conversions that used to come out empty, and native Word footnotes remove a real formatting headache. The faster CSS engine is a bonus that should make large or heavily styled EPUBs feel snappier across the board.</p>
+
+      <p>Hold off only in one situation: you run Linux on a distribution with glibc older than 2.38 and you cannot or do not want to upgrade the system yet. In that case 9.19 remains a solid release, and there is no urgency — none of 9.20's changes is a security fix. Everyone else can upgrade in place; calibre preserves your library and settings across the update.</p>
+
+      <ol>
+        <li><strong>Back up your library first.</strong> Use calibre's own library backup or copy the library folder; an upgrade should be uneventful, but a library with thousands of books is worth thirty seconds of insurance.</li>
+        <li><strong>Check your glibc on Linux.</strong> Run <code>ldd --version</code> and confirm 2.38 or newer before installing the official binary.</li>
+        <li><strong>Download from the official site.</strong> Get 9.20 from calibre's download page and install over your existing copy; your books, metadata and settings carry over.</li>
+        <li><strong>Turn on animations if you want them.</strong> In the viewer, open Preferences and look for the page-turn animation options in paged mode; slide, cover, fade, and page curl are all optional.</li>
+        <li><strong>Retry your failed OCR PDFs.</strong> If you have scanned PDFs that converted to empty books before, convert one again in 9.20 and check the result before batch-converting the rest. For batch jobs, our <a href="/blog/calibre-cli-batch-conversion/">calibre command-line batch conversion guide</a> covers the CLI flags.</li>
+      </ol>
+
+      <p>Calibre 9.20 is not a reinvention — it is a release that makes the two things calibre is most used for, reading and converting, noticeably better. The page-curl animation will get the screenshots, but the OCR PDF support and the faster CSS engine are the changes you will still notice in six months. Just check your glibc version first if you are on Linux.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">When was Calibre 9.20 released?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Calibre 9.20 was released on December 4, 2026, two weeks after 9.19 (November 21, 2026). The full changelog is on the <a href="https://calibre-ebook.com/whats-new">official calibre what's-new page</a>. It is a free update for all existing users on Windows, macOS and Linux.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">How do I turn on page-turn animations in Calibre 9.20?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Open a book in the e-book viewer, switch to paged mode, and look for the page-turn animation options in the viewer preferences. Slide, cover and fade animations work in both the desktop viewer and the Content server; the page-curl animation, which curls the page over like a paper book, is available in the desktop viewer only. Animations are optional and off does not change anything else.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Does Calibre 9.20 convert scanned OCR PDFs to EPUB properly?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes, for searchable PDFs. Calibre 9.20 now uses the invisible text layer in PDFs created by OCR programs such as ABBYY FineReader and OCRmyPDF, instead of producing an empty book, and conversion is faster because the page images are no longer extracted. For scanned PDFs with no text layer at all, the new images engine converts each page into an image — readable, but without selectable or searchable text.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Will Calibre 9.20 run on Ubuntu 22.04?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>No, not the official binary. Calibre 9.20 requires glibc 2.38 or newer, and Ubuntu 22.04 ships glibc 2.35; Debian 12 (glibc 2.36) is also below the bar. Check with ldd --version before upgrading. Ubuntu 24.04, Debian 13 and other current distributions meet the requirement. If your system is too old, stay on Calibre 9.19 or upgrade your distribution.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is new in Calibre 9.20 for DOCX export?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>DOCX output now converts footnotes and endnotes into native Word footnotes and endnotes, instead of flattening them into body text. The release also fixes a bug where vertical alignment on table cells and block elements made their text appear superscript in DOCX output.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>

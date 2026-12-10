@@ -1,0 +1,215 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = "how-to-validate-epub-epubcheck-2026";
+const title = "How to Validate an EPUB with EPUBCheck 5.4.0 (2026 Guide)";
+const description = "EPUBCheck 5.4.0 is the official EPUB validator. Learn to install it, run your first check, read the error report, and fix common problems before you publish.";
+const pubDate = "2026-12-10";
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished={pubDate}>
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-10" />
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        <span itemprop="name">Jason Mai</span>
+      </span>
+
+      <h1>{title}</h1>
+      <p class="meta"><time datetime="2026-12-10">Published December 10, 2026</time></p>
+
+      <p>An EPUB file can look perfect on your own reader and still fail the moment a store or a stricter device touches it. A missing file in the manifest, a broken link in the navigation document, a cover image declared with the wrong media type — any of these can turn a finished book into a rejected upload or a blank page on a reader you have never tested. The fix is to validate the file before you publish it, and the tool every publisher uses for that job is <strong>EPUBCheck</strong>.</p>
+
+      <p>EPUBCheck is the official conformance checker for EPUB publications, maintained by the DAISY Consortium on behalf of the W3C. Version 5.4.0, released on September 15, 2026, is the current production release: it validates both EPUB 2 and EPUB 3 files, and it checks EPUB 3 publications against the new EPUB 3.4 specification. If your EPUB passes EPUBCheck, it conforms to the spec — and that is the same bar Amazon, Apple Books and Google Play apply when they run their own checks on submission. This guide shows how to install it, run your first check, read the report, and fix the errors it finds.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 340" role="img" aria-label="Flow diagram of the EPUB validation workflow" style="width:100%;height:auto;display:block">
+          <rect x="200" y="12" width="240" height="48" rx="8" fill="#f5f2ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="320" y="41" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Your .epub file</text>
+          <line x1="320" y1="60" x2="320" y2="80" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="320,88 312,78 328,78" fill="#3a3a3a" />
+          <rect x="200" y="88" width="240" height="48" rx="8" fill="#e8f0fe" stroke="#3a3a3a" stroke-width="2" />
+          <text x="320" y="117" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">EPUBCheck 5.4.0</text>
+          <line x1="320" y1="136" x2="320" y2="156" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="320,164 312,154 328,154" fill="#3a3a3a" />
+          <rect x="140" y="164" width="360" height="48" rx="8" fill="#ffffff" stroke="#3a3a3a" stroke-width="2" />
+          <text x="320" y="183" text-anchor="middle" font-size="14" font-weight="bold" fill="#3a3a3a">Report: FATAL / ERROR / WARNING</text>
+          <text x="320" y="203" text-anchor="middle" font-size="13" fill="#666666">USAGE / INFO — with message IDs</text>
+          <line x1="200" y1="212" x2="120" y2="240" stroke="#3a3a3a" stroke-width="2" />
+          <line x1="440" y1="212" x2="520" y2="240" stroke="#3a3a3a" stroke-width="2" />
+          <rect x="20" y="240" width="200" height="48" rx="8" fill="#e6f4ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="120" y="269" text-anchor="middle" font-size="14" font-weight="bold" fill="#3a3a3a">No errors: publish</text>
+          <rect x="420" y="240" width="200" height="48" rx="8" fill="#fce8e6" stroke="#3a3a3a" stroke-width="2" />
+          <text x="520" y="269" text-anchor="middle" font-size="14" font-weight="bold" fill="#3a3a3a">Errors: fix and re-check</text>
+          <path d="M 620 288 L 660 288 L 660 60 L 440 60" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="6 4" />
+          <polygon points="440,60 452,54 452,66" fill="#3a3a3a" />
+          <text x="560" y="318" text-anchor="middle" font-size="12" fill="#666666">repeat until clean</text>
+        </svg>
+        <figcaption>The validation loop: run EPUBCheck, read the report, fix what it flags, and run it again until the file is clean. Hand-drawn diagram.</figcaption>
+      </figure>
+
+      <h2>What EPUBCheck Actually Checks</h2>
+
+      <p>An EPUB is a ZIP archive with a strict internal layout: a <code>mimetype</code> file first, a package document (the OPF file) that lists every resource, XHTML content documents, a navigation document, and the images, fonts and stylesheets they reference. EPUBCheck opens the archive and verifies each layer against the specification — the container structure, the OPF manifest and spine, the XHTML and CSS, the navigation document, and the metadata. It also checks that every file the book references actually exists inside the archive, and that every file inside the archive is declared in the manifest.</p>
+
+      <p>That last point is where most home-made EPUBs fail. A conversion tool can easily leave a stray image in the ZIP, or drop a chapter from the spine while keeping it in the manifest. Readers are forgiving about some of this and strict about the rest: a Kindle will often open a sloppy EPUB, while Kobo's RMSDK parser or Adobe Digital Editions may refuse it outright. A clean EPUBCheck run is the only way to know the file is sound on all of them, not just the one reader on your desk.</p>
+
+      <p>Version 5.4.0 adds checks for the new EPUB 3.4 features we covered in our <a href="/blog/epub-3-4-final-stretch-epub-3-5-roadmap-2026/">EPUB 3.4 overview</a>: AVIF and JPEG XL images and OPUS and AAC audio as core media types, the new roll layout for comics and webtoons, the <code>a11y:contactEmail</code> accessibility metadata property, and the <code>doc-pageheader</code> and <code>doc-pagefooter</code> document roles. It also introduces a new OBS-001 message that flags outdated features — things that still conform but that EPUB 3.4 has moved on from, such as font obfuscation, the old OPF 2 guide element, and content fallbacks.</p>
+
+      <h2>Install EPUBCheck in Two Minutes</h2>
+
+      <p>EPUBCheck is a Java program, so the only prerequisite is a Java runtime on your computer. Check with <code>java -version</code> in a terminal; if the command is not found, install a current Java runtime first. Then download the latest release from the official <a href="https://github.com/w3c/epubcheck/releases/tag/v5.4.0" target="_blank" rel="noopener">EPUBCheck releases page on GitHub</a> and unzip it. Inside you will find a single <code>epubcheck.jar</code> file — that is the whole program.</p>
+
+      <p>Confirm it runs:</p>
+
+      <pre><code class="language-bash">java -jar epubcheck.jar --version
+# EPUBCheck v5.4.0</code></pre>
+
+      <p>If you prefer not to install Java, the project also ships a Docker image. Mount the folder that holds your EPUB into the container and run the same check inside it — the project's README shows the exact commands, including a <code>--json</code> option that writes the report to a file instead of printing it to the terminal.</p>
+
+      <h2>Run Your First Check</h2>
+
+      <p>The basic command is one line: the JAR, then the file.</p>
+
+      <pre><code class="language-bash">java -jar epubcheck.jar my-book.epub</code></pre>
+
+      <p>A clean file ends with a short summary and no error lines. A file with problems prints one line per finding, each with a severity, a message ID, and the file and line number where the problem sits. EPUBCheck also sets an exit code you can use in scripts: 0 means no errors were found, and a non-zero code means the file failed. That makes it easy to wire into a build step — run the check after every export, and the build only ships a book that passed.</p>
+
+      <p>For a whole library, loop over the files. On macOS or Linux:</p>
+
+      <pre><code class="language-bash">for f in *.epub; do java -jar epubcheck.jar "$f"; done</code></pre>
+
+      <p>Two options are worth knowing. <code>--mode</code> lets you check a single part of a publication instead of the whole file — <code>opf</code> for the package document, <code>xhtml</code> for one content document, <code>svg</code> for an SVG file, or <code>exp</code> for an unzipped, expanded EPUB folder. <code>--profile</code> switches to a stricter rule set for particular kinds of books: <code>dict</code> for dictionaries, <code>idx</code> for indexes, and <code>edupub</code> for educational publications. Most authors will never need either, but they are useful when you are debugging one broken chapter or producing a specialised book.</p>
+
+      <p>Version 5.4.0 adds one more handy flag: <code>--maxOfEachMessage</code> caps how many times the same message ID is repeated, so a single systematic mistake — say, the same bad attribute on every chapter — does not flood the report with hundreds of identical lines. Set it to a small number while you are triaging, then remove it for the final full report.</p>
+
+      <h2>Reading the Report: Severities and Message IDs</h2>
+
+      <p>Every EPUBCheck finding carries a severity. Knowing what each one means is the difference between fixing the right things and chasing noise.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>What it means</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FATAL</td>
+            <td>The file cannot be read as an EPUB at all — a corrupt ZIP, a missing package document, or an unreadable container.</td>
+            <td>Rebuild the EPUB from your source files; the archive itself is broken.</td>
+          </tr>
+          <tr>
+            <td>ERROR</td>
+            <td>A spec violation. The book does not conform, and some readers or stores will reject it.</td>
+            <td>Fix every error before publishing.</td>
+          </tr>
+          <tr>
+            <td>WARNING</td>
+            <td>Suspicious but conforming. The book will open, but something may render badly.</td>
+            <td>Fix if you can; at minimum, understand each one before shipping.</td>
+          </tr>
+          <tr>
+            <td>USAGE</td>
+            <td>Informational notes about features that are outdated or discouraged, such as the new OBS-001 messages in 5.4.0.</td>
+            <td>Note for your next revision; not a blocker.</td>
+          </tr>
+          <tr>
+            <td>INFO</td>
+            <td>Plain information about the check itself.</td>
+            <td>Ignore, unless you are debugging the tool.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Each finding also has a message ID, such as PKG-007 or RSC-005, which is the fastest way to look up exactly what went wrong. A few you are likely to meet:</p>
+
+      <ul>
+        <li><strong>PKG-007</strong> — a problem with the <code>mimetype</code> file, which must be the first entry in the ZIP and stored uncompressed. This is the classic symptom of an EPUB that was re-zipped by hand.</li>
+        <li><strong>PKG-021</strong> — EPUBCheck thinks an image file is corrupt. Note that a bug report filed in December 2026 shows 5.4.0 can raise this for a perfectly valid JPEG or PNG whose file name has no extension, or an extension the tool does not recognise. If the image opens fine elsewhere, check the file name before rebuilding the image.</li>
+        <li><strong>RSC-005</strong> — a file referenced by the book is missing from the archive, usually an image or stylesheet that was renamed after the HTML was written.</li>
+        <li><strong>OBS-001</strong> — new in 5.4.0: an outdated feature that still conforms, such as font obfuscation or an OPF 2 guide element. Treat it as a nudge to modernise the file, not as a failure.</li>
+        <li><strong>RSC-036</strong> — also new in 5.4.0: a usage note raised by the Schematron rules, for example an accessibility check that wants a human decision rather than a machine verdict.</li>
+      </ul>
+
+      <p>When a message ID is unclear, search it together with "epubcheck" — the project's wiki documents every ID with examples, and the same IDs appear in Sigil, Calibre and KDP error reports, so a fix you find for one tool usually applies to all of them.</p>
+
+      <h2>The Five Most Common Errors — and Their Fixes</h2>
+
+      <p>Most validation failures come from a small set of mistakes, and most of them trace back to how the EPUB was built rather than to the book itself.</p>
+
+      <ol>
+        <li><strong>A hand-zipped EPUB.</strong> If you unzipped an EPUB to edit it and zipped it back up with a normal archiver, the <code>mimetype</code> file is almost certainly compressed or no longer first in the archive. Rebuild the file with a proper tool instead of zipping by hand.</li>
+        <li><strong>Files missing from the manifest.</strong> Every image, font, stylesheet and chapter must be listed in the OPF manifest, and every manifest entry must point at a file that exists. Rename a file in one place and forget the other, and you get a pair of errors. Sigil's code view makes this easy to spot: the manifest and the file list sit side by side.</li>
+        <li><strong>Broken links.</strong> A link to a chapter anchor that was deleted, or an image path that changed case — <code>Cover.jpg</code> versus <code>cover.jpg</code> — will pass on Windows and fail on a case-sensitive system. Keep file names lowercase and consistent.</li>
+        <li><strong>Invalid XHTML.</strong> Unclosed tags, stray ampersands, and Word-paste markup are the usual culprits. Word exports are notorious for this, which is why converting DOCX to clean EPUB before validating saves a round trip: our <a href="https://converter-epub.com/">free EPUB converter</a> turns DOCX, HTML and TXT into EPUB right in your browser, with no upload and no account, so the file you validate is already in the right shape.</li>
+        <li><strong>Navigation problems.</strong> A missing or malformed navigation document, or a table of contents that points at files no longer in the spine, is one of the most common reasons KDP rejects a submission. If the nav document looks right in your editor but EPUBCheck disagrees, check that every entry has a matching spine item.</li>
+      </ol>
+
+      <h2>Alternatives and When to Use Them</h2>
+
+      <p>EPUBCheck is the reference validator, but it is not the only way to check a file. Sigil has a built-in validator under Tools → Validate EPUB, which runs EPUBCheck inside the editor — the fastest option when you are already editing the book. Calibre's editor has a "Check book" tool that catches structural problems during conversion, and its Polish Books tool can fix common issues automatically. See our <a href="/blog/calibre-vs-sigil-2026/">Calibre vs Sigil comparison</a> for how the two editors differ. For a quick check without installing Java, <strong>epubveri</strong> is a newer standalone validator that aims to agree with EPUBCheck finding for finding, and several online validators exist — though uploading a manuscript to a random website is a poor trade for a book you have not published yet.</p>
+
+      <p>None of these replaces EPUBCheck for a final pre-publication check. Sigil and Calibre are editors first, and their validators are conveniences; EPUBCheck is the tool the W3C maintains, the one the stores test against, and the one whose clean verdict you can point at when a distributor questions your file. Use the editor checks while you work, and run EPUBCheck itself before you ship.</p>
+
+      <p>Validation also matters more than it used to because the submission rules have tightened. Amazon's KDP now takes EPUB-only submissions, as we covered in our <a href="/blog/amazon-kdp-epub-only-submission-2026/">KDP EPUB-only guide</a>, which means the file you upload is the file the reader gets — there is no DOCX conversion step left to paper over structural problems. Apple Books and Google Play Books run their own validation on upload too. A book that fails EPUBCheck will, at best, cost you a rejected submission and a round of back-and-forth; at worst, it will reach readers with missing chapters or broken images.</p>
+
+      <h2>Turn Your Files Into EPUB First</h2>
+
+      <p><strong>Have files to convert?</strong> Our <a href="https://converter-epub.com/">free EPUB converter</a> turns DOCX, HTML and TXT into EPUB in your browser — no upload, no account. Convert your files, run EPUBCheck over the result, and publish with confidence.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is EPUBCheck?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>EPUBCheck is the official conformance checker for EPUB publications, maintained by the DAISY Consortium on behalf of the W3C. It verifies that an EPUB file conforms to the EPUB specification — container structure, package document, content documents, navigation and metadata — and reports any violations with a severity and a message ID.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is the latest version of EPUBCheck?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Version 5.4.0, released on September 15, 2026, is the latest production-ready release. It validates both EPUB 2 and EPUB 3 files and checks EPUB 3 publications against the EPUB 3.4 specification, including AVIF and JPEG XL images, OPUS and AAC audio, and the new roll layout.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Do I need to fix EPUBCheck warnings, or only errors?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Fix every error before publishing — errors mean the file does not conform, and stores or strict readers may reject it. Warnings mean the file conforms but something looks suspicious, so fix them when you can and make sure you understand any you leave in. USAGE and INFO messages are not blockers.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can EPUBCheck validate EPUB 2 files?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. EPUBCheck 5.4.0 validates both EPUB 2 and EPUB 3 files, so older books can be rechecked against the current rules without converting them first.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Is there a way to validate an EPUB without installing Java?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. The EPUBCheck project ships a Docker image you can run without a local Java install, and Sigil's built-in validator runs EPUBCheck inside the editor. The standalone validator epubveri is another option. For a final pre-publication check, though, the command-line EPUBCheck itself is the reference result.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</Layout>

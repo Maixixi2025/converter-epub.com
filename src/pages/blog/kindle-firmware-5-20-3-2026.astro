@@ -1,0 +1,197 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = "kindle-firmware-5-20-3-2026";
+const title = "Kindle 5.20.3 Update: Scribe Handwriting, Dictation and Fixes";
+const description = "Kindle 5.20.3 (November 2026): Scribe gets auto-refine handwriting, offline dictation and a new sidebar; other Kindles get fixes, and My Clippings returns.";
+const pubDate = "2026-12-06";
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished={pubDate}>
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-06" />
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        <span itemprop="name">Jason Mai</span>
+      </span>
+
+      <h1>{title}</h1>
+      <p class="meta"><time datetime="2026-12-06">Published December 6, 2026</time></p>
+
+      <div set:html={`
+<h2 id="kindle-5-20-3-released">Kindle 5.20.3 Is Out — Scribe Gets the Features, Everyone Else Gets Fixes</h2>
+
+<p>Amazon began rolling out <strong>Kindle software update 5.20.3</strong> on <strong>December 2, 2026</strong>, to Kindles released in 2024 or later and to the Kindle Scribe going back to 2022. Amazon dates the release November 2026, and as usual the official changelog says almost nothing: for every reading Kindle — the Kindle, Paperwhite and Colorsoft — the notes list only "performance improvements, bug fixes, and other general enhancements." The Kindle Scribe is the exception. On the Scribe, the same version number is a long list of new features, from handwriting cleanup to cloud-drive connections.</p>
+
+<p>That split is the story of this update. The version number is the same everywhere, but what it does depends entirely on which device you own — and Amazon's own version table is the only reliable way to tell. <a href="https://goodereader.com/blog/kindle/amazon-releases-5-20-3-software-update-for-kindle-and-kindle-scribe">Good e-Reader's release coverage</a> confirms the rollout, and the per-model breakdown below follows Amazon's release notes as read on December 4, 2026. If you sideload EPUBs or read PDFs on a Scribe, this is one of the more useful firmware updates of the year. If you read on a Paperwhite, the one change you may actually notice is a file that went missing four months ago coming back.</p>
+
+<h2 id="newest-scribes">What the Newest Scribes Get</h2>
+
+<p>The biggest haul goes to the three newest Scribes — the <strong>Kindle Scribe 3rd Generation, the Scribe without Front Light, and the Scribe Colorsoft</strong>. Amazon's 5.20.3 notes for these models list five additions:</p>
+
+<ul>
+  <li><strong>Auto-refine handwriting.</strong> The Scribe tidies your handwriting as you write, so notes stay legible without you slowing down. Turn it on in the writing toolbar.</li>
+  <li><strong>Auto-neaten annotations in PDFs.</strong> Highlights, underlines and circles drawn in PDFs and fixed-format content now snap into neat, straight annotations automatically. Change the auto-snap setting in the writing toolbar.</li>
+  <li><strong>Offline dictation.</strong> Tap the microphone icon on the keyboard to dictate text — in search, book and document annotations, and notebook names — with no network connection required, even in airplane mode.</li>
+  <li><strong>A new navigation sidebar.</strong> One-tap access to Home, Library, Workspace, the Kindle Store, Search, and your connected cloud drives.</li>
+  <li><strong>Task Switcher.</strong> Swipe up from the bottom edge and hold to jump between your recent books, notebooks and documents; a plain swipe up closes the current book or notebook.</li>
+</ul>
+
+<p>Two availability limits are worth knowing. Good e-Reader reports that the new navigation system and note-taking tools are only available in the U.S. at launch, and voice search is available in the U.S. and UK for 2025 Scribe devices. Good e-Reader also reports that Amazon plans wider voice-dictation availability in early 2027, so if dictation does not appear on your Scribe yet, it may simply not have reached your region or model.</p>
+
+<h2 id="older-scribes">What the 2022 and 2024 Scribes Get</h2>
+
+<p>Owners of the older Scribes get a different, smaller set. For the <strong>Kindle Scribe 2022 and 2024 releases</strong>, 5.20.3 brings a redesigned Home with Jump Back In, Recently Added and Quick Notes; renames Notebooks to <strong>Workspace</strong>; adds <strong>Google Drive and Microsoft OneDrive connections</strong> for importing files and exporting notes; and adds the same auto-neaten annotations in PDFs as the newest models.</p>
+
+<p>The cloud-drive connection is the most practical of the four if you move files on and off your Scribe: it gives you an official route to import documents from Drive or OneDrive and export your notes back out, instead of relying on email or USB. Note what the older Scribes do <em>not</em> get in this release: auto-refine handwriting, offline dictation, the navigation sidebar and the Task Switcher are listed only for the three newest models. If you bought a Scribe in 2022 or 2024, your update is a solid quality-of-life release, not the headline one.</p>
+
+<h2 id="supported-models">Which Kindles Get 5.20.3</h2>
+
+<p>Amazon's version table covers every supported Kindle. The same version number does not mean the same features, so check your model, not just the number:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Version</th>
+      <th>New in 5.20.3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kindle (2026 release), Kindle Aluminum (2026)</td>
+      <td>5.20.3</td>
+      <td>Fixes only</td>
+    </tr>
+    <tr>
+      <td>Kindle Paperwhite, Paperwhite Signature, Colorsoft, Colorsoft Signature (2026 releases)</td>
+      <td>5.20.3</td>
+      <td>Fixes only (Amazon links no release notes for these models)</td>
+    </tr>
+    <tr>
+      <td>Kindle Paperwhite (12th Gen), Colorsoft (1st Gen), Kindle (11th Gen, 2024)</td>
+      <td>5.20.3</td>
+      <td>Fixes only</td>
+    </tr>
+    <tr>
+      <td>Kindle Scribe 3rd Generation, Scribe without Front Light, Scribe Colorsoft</td>
+      <td>5.20.3</td>
+      <td>Auto-refine handwriting, auto-neaten in PDFs, offline dictation, navigation sidebar, Task Switcher</td>
+    </tr>
+    <tr>
+      <td>Kindle Scribe (2022 and 2024 releases)</td>
+      <td>5.20.3</td>
+      <td>New Home, Workspace, Google Drive and OneDrive, auto-neaten in PDFs</td>
+    </tr>
+    <tr>
+      <td>Kindle (11th Gen, 2022), Kindle Paperwhite (11th Gen)</td>
+      <td>5.19.2</td>
+      <td>Not on 5.20 — no update coming</td>
+    </tr>
+    <tr>
+      <td>Kindle Oasis (10th Gen)</td>
+      <td>5.18.2.1.1</td>
+      <td>Not on 5.20 — no update coming</td>
+    </tr>
+    <tr>
+      <td>Kindle (10th Gen), Kindle Paperwhite (10th Gen)</td>
+      <td>5.18.1.1.1</td>
+      <td>Not on 5.20 — no update coming</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>If your Kindle is on 5.19.2 or an older build and is not in the 5.20.3 rows above, no amount of manual updating will move it to 5.20. That is Amazon's support cutoff for that hardware, not a fault with your device. Your books, highlights and store access are unaffected — what you miss is Ask This Book and the rebuilt web browser, which are the 5.20 line's headline features for reading Kindles.</p>
+
+<h2 id="my-clippings">My Clippings.txt Is Back — Probably</h2>
+
+<p>The fix most readers will actually notice is not in Amazon's release notes at all. <strong>My Clippings.txt</strong> — the plain-text file on the Kindle that collects your highlights and notes — stopped appearing after <a href="/blog/kindle-firmware-5-19-6-2026/">Kindle firmware 5.19.6 arrived on August 4, 2026</a>. Four months later, users on social media are reporting that their Kindles are displaying My Clippings.txt again after updating to 5.20.3, and some also report longer battery life and steadier battery levels. Good e-Reader has picked up both reports, but Amazon's changelog mentions neither, so treat this as user-reported rather than officially confirmed.</p>
+
+<p>Two caveats. First, the fix is not retroactive: highlights and notes you made while the file was missing are not restored by the update. Second, if you keep your clippings as a backup of your reading notes — especially for sideloaded books, where the cloud does not keep a copy — plug the Kindle in over USB and copy My Clippings.txt off the device now, while it is visible again. For the full story of what 5.19.6 broke and fixed, see our <a href="/blog/kindle-firmware-5-19-6-2026/">Kindle 5.19.6 guide</a>.</p>
+
+<h2 id="what-5-20-3-does-not-add">What 5.20.3 Does Not Add</h2>
+
+<p>Two features readers keep asking about did not arrive in this release — because they arrived one release earlier. <strong>Ask This Book</strong>, the conversational AI assistant inside in-book search that answers questions about the Kindle book you are reading without revealing spoilers, and the <strong>rebuilt web browser</strong> both came with <strong>5.20.2 in October 2026</strong>. Ask This Book is limited to English-language Kindle books, and the new browser is listed only for the 2026 Kindle, the Kindle Aluminum and the three newest Scribes — the 2024 Paperwhite, Colorsoft and Kindle run the same 5.20.3 version but their notes list Ask This Book alone.</p>
+
+<p>So if your Kindle updated to 5.20.3 and you cannot find the browser, nothing is wrong: Amazon never listed it for your model. And if you are still on 5.20.2, you already have both features — 5.20.3 adds the Scribe tools and the fixes, not a second round of AI features.</p>
+
+<h2 id="how-to-install">How to Install the Update</h2>
+
+<p>Amazon's line is that updates download and install themselves when the Kindle is on Wi-Fi. If yours is behind the version in the table above, a restart on Wi-Fi with the battery charged is the first thing to try. When that does not do it, Amazon documents a manual route by USB cable:</p>
+
+<ol>
+  <li><strong>Download your model's file.</strong> On a computer, open <a href="https://www.amazon.com/gp/help/customer/display.html">Amazon's software updates page</a> and download the file for your exact model. A 2024 Paperwhite and a 2026 Paperwhite take different files.</li>
+  <li><strong>Connect and copy.</strong> Turn the Kindle on, connect it with its charging cable, and drag the file onto the "Kindle" drive.</li>
+  <li><strong>Eject and unplug.</strong> Eject the Kindle from the computer — on a Scribe, tap <strong>Disconnect</strong> on its screen — then unplug the cable.</li>
+  <li><strong>Run the update.</strong> On the home screen tap <strong>Menu</strong>, then <strong>Settings</strong>, then <strong>Menu</strong> again, <strong>Update Your Kindle</strong>, and <strong>OK</strong>. The screen shows "Your Kindle is Updating" and the device restarts on its own.</li>
+  <li><strong>Let it index.</strong> Amazon suggests leaving the Kindle on the charger overnight afterwards so the library can re-index.</li>
+</ol>
+
+<p>If the Kindle hangs after an update, a restart comes long before any reset — a reset erases books you transferred by cable. And one related change that is not in any release note but is on Amazon's help pages: on e-readers, collections are now called <strong>tags</strong>. Your existing collections appear as tags with the same books in them, the Kindle apps for Windows and Mac still say Collections, and a change on any device syncs to the others.</p>
+
+<h2 id="epub-workflow">What It Means for Your EPUB Workflow</h2>
+
+<p>Short version: nothing changes about conversion, and the Scribe gets better at the files you already sideload. Kindle hardware still does not render EPUB natively, so the route is unchanged — use <a href="/blog/send-epub-to-kindle/">Send to Kindle</a> to convert EPUB files in the cloud, or convert EPUB to AZW3 with Calibre and transfer over USB. See our <a href="/blog/calibre-epub-to-kindle-workflow-2026/">Calibre EPUB-to-Kindle workflow</a> and our <a href="/blog/epub-to-kindle-formatting/">EPUB-to-Kindle formatting guide</a> for the details, and our <a href="/blog/kindle-to-epub/">Kindle-to-EPUB guide</a> if you want your library out of Amazon's format entirely.</p>
+
+<p>Where 5.20.3 does help EPUB readers is on the Scribe. If you sideload PDFs — journal articles, scanned book chapters, sheet music — the auto-neaten annotations in PDFs make handwriting over a fixed-layout document genuinely usable: highlights, underlines and circles snap straight instead of wobbling across the page. And the Google Drive and OneDrive connections on the 2022 and 2024 Scribes give sideloaders an official way to get files on and notes off without the USB cable. For readers choosing between the current models, see our <a href="/blog/best-ereader-2026-expert-roundup/">best e-reader 2026 roundup</a>.</p>
+
+<h2 id="should-you-update">Should You Update?</h2>
+
+<p>Yes — if your model is on the list, there is no reason to wait. Scribe owners get the most out of it: handwriting cleanup and offline dictation on the newest models, cloud-drive connections on the older ones, and better PDF annotation on every Scribe. Reading-Kindle owners get bug fixes and, by all user accounts, the return of My Clippings.txt, which alone is worth the restart for anyone who keeps highlights outside the cloud. The update is free, over the air, and reversible only by waiting for the next one — so install it, copy My Clippings.txt off over USB while it is visible, and get back to reading.</p>
+`}>
+      </div>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is the latest Kindle software version?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>5.20.3, which Amazon dates November 2026 and began rolling out on December 2, 2026. Every Kindle, Paperwhite, Colorsoft and Scribe released in 2024 or later runs it, as does the 2022 Scribe. On reading Kindles the release notes list bug fixes only; on the Scribe it adds handwriting, dictation and navigation features.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Which Kindles get the 5.20.3 update?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>The 2026 Kindle and Kindle Aluminum, the 2026 Paperwhite and Colorsoft lineup, the 2024 Paperwhite 12th Gen, Colorsoft 1st Gen and Kindle 11th Gen, and all Scribes from 2022 onward. The 2022 Kindle and Paperwhite 11th Gen stay on 5.19.2, and older models stay on 5.18.x — Amazon has not released 5.20 for them.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Does 5.20.3 add Ask This Book or the new web browser?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>No. Ask This Book and the rebuilt web browser arrived with 5.20.2 in October 2026. Ask This Book is limited to English-language Kindle books, and the new browser is listed only for the 2026 Kindle, the Kindle Aluminum and the three newest Scribes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Does 5.20.3 fix My Clippings.txt?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Users report that it does: Kindles are displaying My Clippings.txt again after updating to 5.20.3, after the file stopped appearing with 5.19.6 in August 2026. Amazon's release notes do not mention it, so it is user-reported rather than officially confirmed, and highlights made while the file was missing are not restored.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can I read EPUB on a Kindle after updating to 5.20.3?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Kindle hardware still does not render EPUB natively. Use Send to Kindle to convert EPUB files in the cloud, or convert EPUB to AZW3 with Calibre and transfer over USB. The 5.20.3 update does not change EPUB conversion, but its Scribe PDF annotation improvements help if you sideload PDFs.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </article>
+  </main>
+</Layout>
