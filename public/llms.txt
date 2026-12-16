@@ -3,6 +3,8 @@
 ## Site Overview
 converter-epub.com is a free, privacy-first online EPUB converter. All file processing happens entirely in the browser — no uploads, no server contact, no data collection.
 
+Full page index with summaries: https://converter-epub.com/llms-full.txt
+
 ## Core Functionality
 - **Convert DOCX, HTML, TXT to EPUB** — fully client-side, no installation
 - **No file size limit** (recommended under 50MB for best performance)

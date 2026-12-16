@@ -1,0 +1,167 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = "epub-accessibility-european-accessibility-act-2026";
+const title = "EPUB Accessibility 2026: European Rules, Checks and Fixes";
+const description = "EPUB accessibility is now law for ebooks sold in the EU. What the European Accessibility Act requires, the metadata to add, and how to check with Ace by DAISY.";
+const pubDate = "2026-12-13";
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished={pubDate}>
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-13" />
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        <span itemprop="name">Jason Mai</span>
+      </span>
+
+      <h1>{title}</h1>
+      <p class="meta"><time datetime="2026-12-13">Published December 13, 2026</time></p>
+
+      <p>For years, EPUB accessibility was a quality bar that good publishers aimed for and everyone else ignored. That changed on June 28, 2025, when the European Accessibility Act (EAA) started applying to ebooks sold to consumers in the European Union. If you publish, convert or sell ebooks — even from outside the EU, as long as EU readers can buy them — the file itself now has legal requirements attached: real structure, text alternatives for images, accessibility metadata, and no DRM that blocks assistive technology.</p>
+
+      <p>The good news is that EPUB is the format best built for this. A reflowable EPUB 3 with proper headings, a table of contents and honest metadata is most of the way there, and the checking tools are free. This guide explains what the law asks for, what the W3C standard behind it requires inside the file, and how to check and fix your own ebook before a retailer or a regulator does it for you.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Diagram: an EPUB checked for structure, alt text and accessibility metadata before sale in the EU" style="width:100%;height:auto;display:block">
+          <rect x="20" y="105" width="150" height="80" rx="8" fill="#f5f2ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="95" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Your EPUB</text>
+          <text x="95" y="160" text-anchor="middle" font-size="13" fill="#666666">reflowable EPUB 3</text>
+          <line x1="170" y1="145" x2="225" y2="145" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="235,145 223,138 223,152" fill="#3a3a3a" />
+          <rect x="235" y="55" width="180" height="180" rx="8" fill="#e8f0fe" stroke="#3a3a3a" stroke-width="2" />
+          <text x="325" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Check three layers</text>
+          <text x="325" y="115" text-anchor="middle" font-size="13" fill="#3a3a3a">1. Structure: headings, TOC</text>
+          <text x="325" y="142" text-anchor="middle" font-size="13" fill="#3a3a3a">2. Content: alt text, contrast</text>
+          <text x="325" y="169" text-anchor="middle" font-size="13" fill="#3a3a3a">3. Metadata: access modes</text>
+          <text x="325" y="205" text-anchor="middle" font-size="12" fill="#666666">EPUBCheck + Ace by DAISY</text>
+          <line x1="415" y1="145" x2="465" y2="145" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="475,145 463,138 463,152" fill="#3a3a3a" />
+          <rect x="475" y="105" width="145" height="80" rx="8" fill="#e6f4ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="547" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Sell in the EU</text>
+          <text x="547" y="160" text-anchor="middle" font-size="13" fill="#666666">EAA since 28 Jun 2025</text>
+          <text x="320" y="275" text-anchor="middle" font-size="12" fill="#666666">The law sets outcomes; EPUB Accessibility 1.1 is the practical standard for meeting them</text>
+        </svg>
+        <figcaption>Accessible EPUB production in one picture: build real structure in, describe it in metadata, and check the file before it goes on sale. Hand-drawn diagram.</figcaption>
+      </figure>
+
+      <h2>What the European Accessibility Act Requires</h2>
+
+      <p>The EAA is Directive (EU) 2019/882. It treats ebooks as a service, and since June 28, 2025 that service has to be accessible when it is provided to consumers in the EU — wherever the publisher is based. The directive describes outcomes rather than naming a file format. In plain terms, an ebook must not stop assistive technology such as screen readers and braille displays from working; readers must be able to reach and navigate the content, structure and layout, and change how the text is presented; alternative renditions must be possible; any audio must be synchronised with the text; the accessibility features must be described in metadata so readers know before they buy; and DRM must not switch accessibility features off.</p>
+
+      <p>Enforcement and penalties are set by each member state, and they must be effective, proportionate and dissuasive — there is no single EU fine schedule to quote. Two practical wrinkles matter for small publishers. First, micro-enterprises providing services — fewer than ten people and no more than €2 million in turnover or balance sheet — are exempt from the requirements, but the retailers who sell their books are not, so stores increasingly ask for accessibility information at upload anyway. Second, older backlist titles sit in a grey zone: a transition period runs to June 28, 2030 for some existing services, but member states have applied it to backlists differently, so the strictest country you sell into is the one that sets your real deadline.</p>
+
+      <h2>The Standard Behind the Law: EPUB Accessibility 1.1</h2>
+
+      <p>Because the directive names no format, the publishing industry works to the W3C specification <a href="https://www.w3.org/TR/epub-a11y/" target="_blank" rel="noopener">EPUB Accessibility 1.1</a>, and the W3C has published a mapping note matching each EAA ebook requirement to the part of that specification that satisfies it. EPUB Accessibility 1.1 builds on the Web Content Accessibility Guidelines (WCAG): conformance requires at least WCAG 2.0 Level A, with the latest WCAG 2 at Level AA strongly recommended. In practice, "EPUB Accessibility 1.1 – WCAG 2.2 Level AA" is the claim serious publishers aim for, and it is the claim you will see declared in well-made files.</p>
+
+      <p>Half of the specification is about discoverability: every EPUB must carry schema.org accessibility metadata in its package document, whether or not the book meets the full content requirements. Three properties are mandatory, and two more are recommended:</p>
+
+      <table>
+        <thead>
+          <tr><th>Metadata property</th><th>Required?</th><th>What it tells the reader</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>accessMode</code></td><td>Must</td><td>Which senses the content needs — for example textual, visual or auditory</td></tr>
+          <tr><td><code>accessibilityFeature</code></td><td>Must</td><td>Features present, such as alternative text, table of contents or structural navigation</td></tr>
+          <tr><td><code>accessibilityHazard</code></td><td>Must</td><td>Any hazards — flashing, motion simulation, sound — or none</td></tr>
+          <tr><td><code>accessibilitySummary</code></td><td>Should</td><td>A human-readable summary, including known deficiencies</td></tr>
+          <tr><td><code>accessModeSufficient</code></td><td>Should</td><td>Which access modes alone are enough to read the book without significant loss</td></tr>
+        </tbody>
+      </table>
+
+      <p>This metadata is what bookstores and library systems surface to readers, and it is the first thing automated checkers look for. A book with perfect structure but no accessibility metadata still fails the discoverability requirement — and a reader who needs those features cannot tell the book would work for them. If you are editing metadata in bulk across a catalogue, our <a href="/blog/calibre-edit-epub-metadata-2026/">Calibre metadata guide</a> covers the batch tools, though accessibility fields are usually set in the EPUB editor itself.</p>
+
+      <h2>What "Accessible" Means Inside the File</h2>
+
+      <p>Strip away the legal language and an accessible EPUB is simply a well-built one. The checks that matter most are the ones a screen reader depends on:</p>
+
+      <ul>
+        <li><strong>Real headings, in order.</strong> Chapter titles as heading level 1, sections as level 2, and so on — not bold large text that only looks like a heading, and no skipping from level 1 to level 3.</li>
+        <li><strong>A working table of contents</strong> whose entries point at places that exist, in reading order, so readers can navigate by structure instead of scrolling.</li>
+        <li><strong>Alt text on meaningful images.</strong> One sentence saying what the picture shows. Purely decorative images get empty alt text, which marks them as decoration; a missing alt attribute is a failure.</li>
+        <li><strong>Correct reading order and language.</strong> The content documents declare their language, and the spine order matches the order a person would read.</li>
+        <li><strong>Tables with headers</strong> where the content is genuinely tabular, so assistive technology can announce rows and columns.</li>
+        <li><strong>No meaning by colour alone</strong>, and text contrast that survives being read at large sizes — reflowable text helps here, because readers can change font, size and spacing.</li>
+      </ul>
+
+      <p>Notice what is not on the list: exotic technology. Most accessibility failures in real ebooks are production shortcuts — headings faked with styling, images pasted in without descriptions, a contents page typed by hand instead of generated. That is also why starting from a clean source document matters. If your manuscript is a Word file with real heading styles, converting it preserves that structure; our <a href="https://converter-epub.com/">free EPUB converter</a> turns DOCX, HTML and TXT into EPUB in your browser with no upload and no account, and clean heading styles in the source become real headings in the book — the single biggest accessibility win, obtained for free.</p>
+
+      <h2>How to Check Your EPUB: EPUBCheck, Then Ace</h2>
+
+      <p>Two free tools cover the automated side, and they answer different questions. EPUBCheck validates that the file is a correct EPUB at all; Ace by DAISY, from the DAISY Consortium, checks accessibility against the EPUB Accessibility specification and WCAG. Run them in that order — there is little point auditing the accessibility of a file that does not validate. Our <a href="/blog/how-to-validate-epub-epubcheck-2026/">EPUBCheck guide</a> walks through installing and reading EPUBCheck 5.4.0 reports.</p>
+
+      <ol>
+        <li>Validate the file with EPUBCheck and fix any errors first.</li>
+        <li>Install Ace by DAISY — there is a desktop app for Windows, macOS and Linux, or the command-line version via <code>npm install -g @daisy/ace</code> — and run it on the EPUB, or drag the file into the app.</li>
+        <li>Read the report by layer: package metadata first (the three mandatory properties), then structure (contents, heading order, ARIA roles), then content findings from its axe-based checks, such as images without alt text.</li>
+        <li>Fix findings in your EPUB editor — <a href="/blog/sigil-2-8-image-editing-epub-guide-2026/">Sigil</a> is the common free choice — then re-run Ace until the violations are gone or consciously accepted.</li>
+        <li>Finally, open the book in a reading app and, if you can, listen to a chapter with a screen reader or text-to-speech. Automated checks catch only part of accessibility; Ace itself is explicit that it aids a human evaluation rather than replacing one.</li>
+      </ol>
+
+      <p>Recent reading software is starting to surface this information too: Calibre 9.20's e-book viewer, for example, can show the accessibility information declared in an EPUB — one of the smaller features in a release we covered in our <a href="/blog/calibre-9-20-page-turn-animations-ocr-pdf-2026/">Calibre 9.20 overview</a>. Declared metadata only helps if it is honest, which is why the summary property should name known deficiencies rather than oversell the book.</p>
+
+      <h2>Fixed Layout, PDF and Other Edge Cases</h2>
+
+      <p>Reflowable text is the accessible default because readers control font size, spacing and colours. Fixed-layout EPUBs — common for children's picture books and comics — can still be made accessible with proper reading order and text alternatives, but it is more work, and a page image with no text layer is the worst outcome. The same logic applies to PDF: a tagged, structured PDF can be accessible, but an untagged scan cannot, which is one more reason the format choice matters — see our <a href="/blog/epub-vs-pdf/">EPUB vs PDF comparison</a> and, for picture books specifically, our <a href="/blog/childrens-picture-book-epub-self-publish-2026/">children's picture book EPUB guide</a>.</p>
+
+      <p>DRM deserves a direct mention because the EAA names it: protection that prevents text-to-speech or blocks assistive technology is not compliant. Publishers choosing DRM settings at distributors should confirm the accessibility features stay enabled, and readers who buy DRM-free EPUBs — a growing option we covered in our <a href="/blog/drm-free-epub-library-2026/">DRM-free EPUB library guide</a> — sidestep the problem entirely.</p>
+
+      <h2>Start with a Clean Conversion</h2>
+
+      <p><strong>Have a manuscript to turn into an ebook?</strong> Start from a document with real heading styles and run it through our <a href="https://converter-epub.com/">free EPUB converter</a> — DOCX, HTML and TXT to EPUB, entirely in your browser, no upload and no account. Clean structure in means an accessible foundation out; then add alt text and accessibility metadata, check with EPUBCheck and Ace, and your book is ready for EU shelves and every reader who finds it.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Does the European Accessibility Act apply to ebooks?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. The EAA (Directive (EU) 2019/882) treats ebooks as a service and has applied since June 28, 2025 to ebooks provided to consumers in the EU, including those sold by publishers based outside the EU. The file must work with assistive technology, offer navigable structure, describe its accessibility in metadata, and not let DRM block accessibility features.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What standard should an accessible EPUB meet?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>The working standard is the W3C's EPUB Accessibility 1.1, which the W3C maps to the EAA's ebook requirements. It requires at least WCAG 2.0 Level A and strongly recommends the latest WCAG 2 at Level AA, so "EPUB Accessibility 1.1 – WCAG 2.2 Level AA" is the conformance claim to aim for.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What accessibility metadata must an EPUB include?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Three schema.org properties are mandatory in the package document: accessMode, accessibilityFeature and accessibilityHazard. Two more are recommended: accessibilitySummary, a human-readable summary including known deficiencies, and accessModeSufficient, which states which access modes alone are enough to read the book.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">How do I check if my EPUB is accessible?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Validate the file with EPUBCheck first, then run Ace by DAISY, the DAISY Consortium's free accessibility checker, which reports missing metadata, structural problems and content issues such as images without alt text. Fix the findings in an editor like Sigil, re-run Ace, and finish with a manual read-through using text-to-speech or a screen reader.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Are small publishers exempt from the EAA?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Micro-enterprises providing services — fewer than ten people and no more than €2 million in annual turnover or balance sheet — are exempt from the EAA's requirements. But the retailers selling their books are not exempt, so stores increasingly request accessibility information anyway, and accessible files also reach more readers.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</Layout>

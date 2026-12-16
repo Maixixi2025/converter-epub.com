@@ -1,0 +1,181 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = "ao3-download-html-only-convert-epub-2026";
+const title = "AO3 Downloads Are HTML-Only: Convert to EPUB (2026 Guide)";
+const description = "AO3 downloads are HTML-only while EPUB, AZW3, MOBI and PDF stay off. Download the HTML, convert it to EPUB, and send it to your Kindle or Kobo e-reader.";
+const pubDate = "2026-12-12";
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished={pubDate}>
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-12" />
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        <span itemprop="name">Jason Mai</span>
+      </span>
+
+      <h1>{title}</h1>
+      <p class="meta"><time datetime="2026-12-12">Published December 12, 2026</time></p>
+
+      <p>If you tapped <strong>Download</strong> on an Archive of Our Own (AO3) work this month and found only one format waiting for you, nothing is broken on your end. Since AO3 came back online in mid-November 2026 after an extended outage linked to a security incident, work downloads have been available in HTML only. The EPUB, AZW3, MOBI and PDF options readers relied on for years are switched off, and the Organization for Transformative Works (OTW) has not given a date for their return.</p>
+
+      <p>The good news is that the HTML download contains the whole work, and turning it into a proper EPUB takes a couple of minutes. This guide explains what changed, which formats work today, and the two reliable routes — a browser converter for a quick job, or Calibre for a library you keep — to get a story onto a Kindle, Kobo or any other e-reader while AO3's own downloads stay limited.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Flow diagram: AO3 HTML download converted to EPUB for Kindle and Kobo" style="width:100%;height:auto;display:block">
+          <rect x="20" y="110" width="150" height="70" rx="8" fill="#f5f2ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="95" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">AO3 work</text>
+          <text x="95" y="162" text-anchor="middle" font-size="13" fill="#666666">Download: HTML</text>
+          <line x1="170" y1="145" x2="225" y2="145" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="235,145 223,138 223,152" fill="#3a3a3a" />
+          <rect x="235" y="110" width="170" height="70" rx="8" fill="#e8f0fe" stroke="#3a3a3a" stroke-width="2" />
+          <text x="320" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Convert HTML</text>
+          <text x="320" y="162" text-anchor="middle" font-size="13" fill="#666666">browser tool or Calibre</text>
+          <line x1="405" y1="145" x2="460" y2="145" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="470,145 458,138 458,152" fill="#3a3a3a" />
+          <rect x="470" y="40" width="150" height="60" rx="8" fill="#e6f4ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="545" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">EPUB</text>
+          <text x="545" y="86" text-anchor="middle" font-size="13" fill="#666666">Kobo, apps, Send to Kindle</text>
+          <rect x="470" y="190" width="150" height="60" rx="8" fill="#ffffff" stroke="#3a3a3a" stroke-width="2" />
+          <text x="545" y="216" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">AZW3</text>
+          <text x="545" y="236" text-anchor="middle" font-size="13" fill="#666666">Kindle by USB cable</text>
+          <path d="M 470 145 L 470 70" fill="none" stroke="#3a3a3a" stroke-width="2" />
+          <path d="M 470 145 L 470 220" fill="none" stroke="#3a3a3a" stroke-width="2" />
+          <text x="320" y="285" text-anchor="middle" font-size="12" fill="#666666">EPUB / AZW3 / MOBI / PDF downloads on AO3: currently unavailable, no return date announced</text>
+        </svg>
+        <figcaption>The workaround while AO3 downloads stay HTML-only: save the HTML file, convert it once, and read the EPUB anywhere. Hand-drawn diagram.</figcaption>
+      </figure>
+
+      <h2>What Changed on AO3</h2>
+
+      <p>AO3 went offline in late October 2026 after what the OTW described as evidence of a security incident, and returned on November 15, 2026 in what it calls a degraded state. In its latest status update, dated December 4, 2026, the OTW said: "AO3 remains up in a degraded state. Icons, external work importing, and work downloads in non-HTML formats remain unavailable." It added that it is evaluating the security measures needed to reinstate these features with a security firm, and that it cannot provide a specific timeline for their return. You can follow the official updates on the <a href="https://otwstatus.org" target="_blank" rel="noopener">OTW status page</a>.</p>
+
+      <p>In practice that means the Download menu on a work now offers HTML and nothing else. The stories themselves, bookmarks and kudos were reported safe; it is the export machinery that is paused. For readers heading into travel season with a Kindle or Kobo in their bag, that is the difference between one tap and a small project — but it is a small one, because HTML is exactly the format EPUB is built from.</p>
+
+      <h2>Which Formats Work Today</h2>
+
+      <table>
+        <thead>
+          <tr><th>Format</th><th>On AO3 right now</th><th>How to get it</th><th>Where it reads</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTML</td><td>Works</td><td>The Download button on the work</td><td>Any browser, offline; also accepted by Send to Kindle</td></tr>
+          <tr><td>EPUB</td><td>Unavailable</td><td>Convert the HTML (below)</td><td>Kobo and most reading apps; Send to Kindle</td></tr>
+          <tr><td>AZW3</td><td>Unavailable</td><td>Convert the HTML with Calibre</td><td>Kindle, copied over by USB</td></tr>
+          <tr><td>MOBI</td><td>Unavailable</td><td>Calibre can still make it</td><td>Legacy devices; Send to Kindle no longer accepts it</td></tr>
+          <tr><td>PDF</td><td>Unavailable</td><td>Convert, or print the HTML to PDF</td><td>Anything, but it will not reflow on a small screen</td></tr>
+        </tbody>
+      </table>
+
+      <p>For almost everyone the target should be EPUB. It reflows to your font size, keeps a table of contents, and is the one file that works on Kobo, in reading apps, and through Amazon's Send to Kindle service, which converts it for Kindle devices on arrival. AZW3 only earns its place if you sideload to a Kindle by cable and want the file exactly as you made it. MOBI is a dead end for new books, and PDF locks the text into fixed pages that are painful on a six-inch screen — the same trade-off we walk through in our <a href="/blog/epub-vs-pdf/">EPUB vs PDF comparison</a>.</p>
+
+      <h2>Route 1: Convert in Your Browser (Fastest)</h2>
+
+      <p>If you just want one work on your reader tonight, skip the desktop software. Download the HTML file from AO3, then run it through our <a href="https://converter-epub.com/">free EPUB converter</a>: it turns HTML (along with DOCX and TXT) into EPUB right in your browser, with no upload and no account, so the file never leaves your computer. Save the EPUB, then either copy it to a Kobo over USB or send it to your Kindle with Send to Kindle, as described in our <a href="/blog/send-epub-to-kindle/">Send EPUB to Kindle guide</a>.</p>
+
+      <ol>
+        <li>Open the work on AO3 and use <strong>Download → HTML</strong>. Save the file somewhere you can find it.</li>
+        <li>Open the converter, choose the HTML file, and download the EPUB it produces.</li>
+        <li>For Kobo: plug the reader in and copy the EPUB across, or use your usual sync route. For Kindle: use Send to Kindle (web, app or email) and pick the EPUB.</li>
+        <li>Open the book once on the device and check the chapter list — a long work should show every chapter in the table of contents.</li>
+      </ol>
+
+      <p>One honest caveat: a quick conversion inherits whatever structure the HTML carries. AO3's HTML download is clean, well-marked-up text, so chapters and headings normally survive intact. If the result looks rough — missing chapter breaks, a title page you do not like — that is when the second route earns its keep.</p>
+
+      <h2>Route 2: Convert with Calibre (Best for a Library)</h2>
+
+      <p><a href="https://calibre-ebook.com" target="_blank" rel="noopener">Calibre</a> is the free, open-source library manager most e-reader owners already have installed, and its converter handles AO3's HTML well. The current release line is the 9.x series — see our <a href="/blog/calibre-9-20-page-turn-animations-ocr-pdf-2026/">Calibre 9.20 overview</a> — but any recent version does this job.</p>
+
+      <ol>
+        <li>Click <strong>Add books</strong> and pick the AO3 HTML file.</li>
+        <li>Select it and click <strong>Convert books</strong>.</li>
+        <li>On the Metadata page, set the title and author the way you want them to appear on your reader; add a cover image if you have one.</li>
+        <li>Set the output format at the top right: <strong>EPUB</strong> for Kobo, apps or Send to Kindle; <strong>AZW3</strong> for a Kindle you will load by USB.</li>
+        <li>Convert, then use <strong>Send to device</strong> with the reader plugged in, or save the file and send it your usual way.</li>
+      </ol>
+
+      <p>Calibre's structure detection treats headings containing words like "chapter" as chapter starts and puts a page break before each, which suits AO3's chapter markup. If a very long work converts with chapters merged or split oddly, the Structure detection page in the conversion dialog is where you adjust that, and the Table of Contents page lets you rebuild the contents list from the headings. For a deeper clean-up — fixing metadata across a whole shelf at once — our <a href="/blog/calibre-edit-epub-metadata-2026/">Calibre metadata guide</a> covers the batch tools.</p>
+
+      <h2>Getting the EPUB onto Your Reader</h2>
+
+      <h3>Kindle</h3>
+
+      <p>Send to Kindle accepts EPUB and HTML among its supported personal-document formats, and converts EPUB for the device. Sending the converted EPUB rather than the raw HTML gives you the chapter structure and metadata you set, and keeps the book in your Kindle library for re-download. AZW3 and MOBI are not accepted by Send to Kindle — Amazon stopped taking MOBI and AZW in 2022 — so an AZW3 you make in Calibre has to travel by USB cable. Our <a href="/blog/epub-to-kindle-formatting-2026/">EPUB to Kindle formatting guide</a> covers the settings that keep the result tidy.</p>
+
+      <h3>Kobo and other readers</h3>
+
+      <p>Kobo reads EPUB natively: copy the file over USB, sync it through Calibre, or use your normal sideloading route, and it opens with the same fonts and pagination as in any other reader. PocketBook and most Android reading apps behave the same way. If you are choosing between ecosystems while you rebuild a library this way, our <a href="/blog/kobo-vs-kindle-vs-pocketbook-2026/">Kobo vs Kindle vs PocketBook comparison</a> lays out how each handles sideloaded EPUBs.</p>
+
+      <h2>Tips for Long and Multi-Chapter Works</h2>
+
+      <ul>
+        <li><strong>Download the whole work, not chapter by chapter.</strong> AO3's HTML download is the complete work in one file, which converts into one book with one table of contents.</li>
+        <li><strong>Set the author before you convert.</strong> Five seconds in the metadata fields saves you from a shelf of books by "Unknown" on the device.</li>
+        <li><strong>Check the first and last chapter.</strong> Open the converted book and jump to both ends; if the contents list reaches the final chapter, the conversion is sound.</li>
+        <li><strong>Keep the HTML.</strong> It is your source file. If AO3 later restores EPUB downloads, or you switch readers, you can reconvert without going back to the site.</li>
+        <li><strong>Respect the work.</strong> Converted copies are for your own reading. Do not re-upload other people's stories to other sites or stores.</li>
+      </ul>
+
+      <h2>When Will AO3's EPUB Downloads Come Back?</h2>
+
+      <p>Nobody outside the OTW knows, and the OTW itself says it cannot give a timeline yet. The December 4 update frames the pause as a security decision: downloads in non-HTML formats stay off while the measures needed to reinstate them are evaluated with a security firm. The status page at <a href="https://otwstatus.org" target="_blank" rel="noopener">otwstatus.org</a> is where the change will be announced first. Until then, the HTML-plus-conversion route above gives you the same book on the same reader, with about two extra minutes of work per story.</p>
+
+      <h2>Convert Your AO3 Downloads to EPUB</h2>
+
+      <p><strong>Have an AO3 HTML download waiting?</strong> Our <a href="https://converter-epub.com/">free EPUB converter</a> turns HTML, DOCX and TXT into EPUB in your browser — no upload, no account. Convert the file, send it to your Kindle or Kobo, and keep reading while AO3's own downloads are paused.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Why can I only download AO3 works as HTML?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>AO3 returned from an extended outage in November 2026 in a degraded state. In its December 4, 2026 status update, the OTW said work downloads in non-HTML formats remain unavailable while security measures are evaluated, with no timeline for their return. HTML downloads work normally.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">How do I turn an AO3 HTML download into an EPUB?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Download the HTML file from the work, then convert it: either in your browser with a free HTML-to-EPUB converter, or in Calibre via Add books, Convert books, and EPUB as the output format. Set the title and author in the metadata first so the book is labelled correctly on your reader.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can I send an AO3 EPUB to my Kindle?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. Send to Kindle accepts EPUB (and HTML) and converts it for Kindle devices. AZW3 and MOBI are not accepted by Send to Kindle, so those formats have to be copied to a Kindle by USB cable instead.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Does the converted EPUB keep the chapters?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Normally yes. AO3's HTML download carries clear chapter headings, and converters use them to build the table of contents and page breaks. After converting a long work, open it and check that the contents list runs from the first chapter to the last.</p>
+            </div>
+          </div>
+        </div>
+
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">When will AO3 EPUB downloads return?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>The OTW has not announced a date. Its December 4, 2026 update said it cannot provide a specific timeline and will share information as it becomes available, so check otwstatus.org for the announcement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</Layout>

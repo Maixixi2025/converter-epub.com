@@ -1,0 +1,187 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const slug = "markdown-to-epub-pandoc-guide-2026";
+const title = "Markdown to EPUB: Pandoc Guide for Chapters, Covers, CSS";
+const description = "Convert Markdown to EPUB with Pandoc: one command, YAML metadata, chapter splits, cover images and CSS, plus fixes for broken tables of contents and images.";
+const pubDate = "2026-12-15";
+---
+
+<Layout title={title} description={description} canonicalUrl={`https://converter-epub.com/blog/${slug}/`} ogType="article" datePublished={pubDate}>
+  <main class="blog-post">
+    <article itemscope itemtype="https://schema.org/Article">
+      <meta itemprop="headline" content={title} />
+      <meta itemprop="description" content={description} />
+      <meta itemprop="datePublished" content="2026-12-15" />
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+        <span itemprop="name">Jason Mai</span>
+      </span>
+
+      <h1>{title}</h1>
+      <p class="meta"><time datetime="2026-12-15">Published December 15, 2026</time></p>
+
+      <p>Markdown is where a lot of books now start: notes in Obsidian, documentation in a Git repository, a novel drafted one chapter per file. Turning that folder into a real EPUB — one with a working table of contents, a cover, correct title and author metadata, and chapters that start on fresh pages — is a one-command job with Pandoc, the free document converter. The conversion itself is the easy part. What breaks books is everything around it: heading levels that do not match the chapter split, metadata left in a heading instead of the package document, image paths that only work on your own machine, and CSS written for a browser instead of an e-reader.</p>
+
+      <p>This guide walks the whole pipeline: how to structure the Markdown, the exact command, how metadata and covers work, how to style the result without fighting the reader, and how to validate the file before you send it to a Kindle, a Kobo or a bookstore. If you would rather not install anything, the same end result is available in the browser for Word, HTML and text files — more on that below.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Diagram: Markdown chapters plus YAML metadata converted by Pandoc into an EPUB package with navigation, cover and CSS" style="width:100%;height:auto;display:block">
+          <rect x="15" y="55" width="170" height="190" rx="8" fill="#f5f2ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="100" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Your Markdown</text>
+          <text x="100" y="115" text-anchor="middle" font-size="13" fill="#3a3a3a"># Chapter one</text>
+          <text x="100" y="140" text-anchor="middle" font-size="13" fill="#3a3a3a"># Chapter two</text>
+          <text x="100" y="165" text-anchor="middle" font-size="13" fill="#3a3a3a">YAML: title, author</text>
+          <text x="100" y="190" text-anchor="middle" font-size="13" fill="#3a3a3a">cover.jpg, images/</text>
+          <text x="100" y="220" text-anchor="middle" font-size="12" fill="#666666">one # per chapter</text>
+          <line x1="185" y1="150" x2="240" y2="150" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="250,150 238,143 238,157" fill="#3a3a3a" />
+          <rect x="250" y="105" width="140" height="90" rx="8" fill="#e8f0fe" stroke="#3a3a3a" stroke-width="2" />
+          <text x="320" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">Pandoc</text>
+          <text x="320" y="165" text-anchor="middle" font-size="13" fill="#3a3a3a">-t epub3 --toc</text>
+          <line x1="390" y1="150" x2="445" y2="150" stroke="#3a3a3a" stroke-width="2" />
+          <polygon points="455,150 443,143 443,157" fill="#3a3a3a" />
+          <rect x="455" y="55" width="170" height="190" rx="8" fill="#e6f4ea" stroke="#3a3a3a" stroke-width="2" />
+          <text x="540" y="85" text-anchor="middle" font-size="15" font-weight="bold" fill="#3a3a3a">book.epub</text>
+          <text x="540" y="115" text-anchor="middle" font-size="13" fill="#3a3a3a">nav: table of contents</text>
+          <text x="540" y="140" text-anchor="middle" font-size="13" fill="#3a3a3a">one file per chapter</text>
+          <text x="540" y="165" text-anchor="middle" font-size="13" fill="#3a3a3a">cover + metadata</text>
+          <text x="540" y="190" text-anchor="middle" font-size="13" fill="#3a3a3a">embedded images, CSS</text>
+          <text x="540" y="220" text-anchor="middle" font-size="12" fill="#666666">validate before sending</text>
+          <text x="320" y="278" text-anchor="middle" font-size="12" fill="#666666">Headings become chapters and contents; YAML becomes the metadata stores and readers display</text>
+        </svg>
+        <figcaption>Markdown to EPUB in one picture: structure in, package out. Hand-drawn diagram.</figcaption>
+      </figure>
+
+      <h2>Structure the Markdown First</h2>
+
+      <p>Pandoc builds the book out of your heading levels, so the structure has to be right before you convert. Use one level-1 heading (<code># Chapter Title</code>) per chapter and nothing else at that level. Sections inside a chapter are <code>##</code>, subsections <code>###</code>, and never skip a level — jumping from <code>#</code> to <code>###</code> produces a contents tree with a missing rung that some readers render badly.</p>
+
+      <p>One file or many both work. A single <code>book.md</code> is fine for a short book. For anything longer, one file per chapter with zero-padded names (<code>01-intro.md</code>, <code>02-setup.md</code>) keeps the order obvious and lets a shell glob feed them to Pandoc in sequence. Keep images in a subfolder next to the text and reference them with relative paths and real alt text: <code>![A labelled diagram of the workflow](images/workflow.png)</code>. The alt text is not decoration — it is what screen readers speak, and accessible EPUBs are now a legal requirement for ebooks sold in the EU, as our <a href="/blog/epub-accessibility-european-accessibility-act-2026/">EPUB accessibility guide</a> explains.</p>
+
+      <h2>Add Metadata in YAML, Not in a Heading</h2>
+
+      <p>The most common beginner mistake is putting the book title in a top heading and expecting readers and stores to find it. They read the package document, not your first page. Pandoc takes EPUB metadata from a YAML block at the top of the first file, or from a separate file passed with <code>--metadata-file</code>. The <a href="https://pandoc.org/demo/example33/11.1-epub-metadata.html" target="_blank" rel="noopener">Pandoc User's Guide</a> lists the recognised fields; the ones that matter for almost every book are:</p>
+
+      <pre><code>---
+title: The Field Guide
+author: Jane Doe
+lang: en-US
+date: 2026-12-15
+description: A short summary stores can display.
+cover-image: cover.jpg
+---</code></pre>
+
+      <p>Set <code>lang</code> explicitly — Pandoc otherwise falls back to your computer's locale, which is how an English book ends up declared as another language. If you do not supply an identifier, Pandoc generates a random UUID; for a book you will publish or sell, set your ISBN as the <code>identifier</code> instead so every rebuild is recognisably the same edition.</p>
+
+      <h2>The Conversion Command</h2>
+
+      <p>With structure and metadata in place, the full command for a multi-file book is:</p>
+
+      <pre><code>pandoc metadata.yaml 01-intro.md 02-setup.md 03-advanced.md \
+  --from markdown --to epub3 \
+  --output field-guide.epub \
+  --toc --toc-depth=2 \
+  --split-level=1 \
+  --css epub.css</code></pre>
+
+      <p>What each part does, and when to change it:</p>
+
+      <table>
+        <thead>
+          <tr><th>Option</th><th>What it controls</th><th>Change it when</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--to epub3</code></td><td>EPUB 3 output, the version current stores and readers expect</td><td>Almost never</td></tr>
+          <tr><td><code>--toc --toc-depth=2</code></td><td>Table of contents down to section level</td><td>Use depth 1 for a novel, 3 for a technical manual</td></tr>
+          <tr><td><code>--split-level=1</code></td><td>Starts a new internal file at every level-1 heading</td><td>Use 2 if your chapters are <code>##</code>, or if one huge chapter makes readers slow</td></tr>
+          <tr><td><code>--css epub.css</code></td><td>Your stylesheet instead of Pandoc's default</td><td>Drop it entirely if the default look is fine</td></tr>
+          <tr><td><code>--epub-cover-image</code></td><td>Cover image, if not set in YAML</td><td>Either route works; use one, not both</td></tr>
+        </tbody>
+      </table>
+
+      <p>Two details from the manual are worth knowing. First, <code>--split-level</code> only changes the EPUB's internal composition, not how chapters look — but very large chapter files can make some readers sluggish, which is why splitting a long book at level 2 or 3 is sometimes the right call even when chapters are level 1. Second, Pandoc recommends a cover image under 1000 pixels in width and height for the EPUB itself; bookstores may ask for a larger marketing image separately, so keep the big original and export a smaller copy for the file.</p>
+
+      <h2>No Install? Convert in the Browser Instead</h2>
+
+      <p>Pandoc is the right tool when Markdown is your source and you want full control. But if your manuscript is a Word document, an HTML export or a plain-text file — or you just want a quick EPUB to read on your own device — you do not need a command line at all. Our free <a href="https://converter-epub.com/">online EPUB converter</a> turns DOCX, HTML and TXT files into EPUB directly in your browser: nothing is uploaded to a server and there is no account to create. A practical split many writers use is to draft and convert quick reading copies in the browser, then run the final, store-bound edition through Pandoc where metadata, cover and CSS are under version control. Our <a href="/blog/docx-to-epub/">DOCX to EPUB guide</a> covers the Word side of that workflow.</p>
+
+      <h2>Style Lightly: CSS for E-Readers</h2>
+
+      <p>EPUB CSS is not web CSS. Readers let users override font, size, margins and line spacing, and they ignore or mangle much of what a browser would honour. Style the things that carry meaning — heading spacing, block quotes, code blocks, image captions, page breaks before chapters — and leave body text alone. Avoid fixed pixel widths, absolute positioning and web fonts you have not embedded; a book that looks perfect in one app and broken on a Kobo is worse than a plain book that looks fine everywhere. If you do embed a font with <code>--epub-embed-font</code>, check its licence allows embedding in a distributed ebook first.</p>
+
+      <h2>Check the Result Before You Ship It</h2>
+
+      <ol>
+        <li><strong>Validate the package.</strong> Run EPUBCheck on the output; it catches broken references, missing manifest entries and invalid metadata that readers silently tolerate until a store rejects the file. Our <a href="/blog/how-to-validate-epub-epubcheck-2026/">EPUBCheck guide</a> walks through installing and reading its reports.</li>
+        <li><strong>Open it in two readers.</strong> Check the contents page, chapter starts, images and footnotes in, say, Apple Books or calibre's viewer and on the actual device you care about. For Kindle, send a test copy first — see <a href="/blog/send-epub-to-kindle/">how to send an EPUB to Kindle</a>.</li>
+        <li><strong>Read the metadata back.</strong> Confirm title, author, language and cover show correctly in the reader's library view, not just inside the book.</li>
+        <li><strong>Fix at the source.</strong> Every correction goes back into the Markdown, YAML or CSS, never into the EPUB by hand, so the next build is still reproducible. Hand-editing the package is what editors like Sigil are for — our <a href="/blog/calibre-vs-sigil-2026/">Calibre vs Sigil comparison</a> explains where each fits.</li>
+      </ol>
+
+      <h2>Common Failures and Their Fixes</h2>
+
+      <h3>The table of contents is empty or flat</h3>
+      <p>Almost always a heading problem: chapters written as bold text instead of <code>#</code> headings, or every heading at the same level. Promote chapter titles to level 1, sections to level 2, and rebuild. If your chapters genuinely are level 2 because level 1 holds part titles, pass <code>--split-level=2</code> and set <code>--toc-depth</code> to match.</p>
+
+      <h3>Images show as broken boxes</h3>
+      <p>The path in the Markdown did not resolve from where you ran the command. Use paths relative to the Markdown files, run Pandoc from the book's folder, and watch the terminal: Pandoc warns about images it cannot fetch, and those warnings are easy to scroll past. Remote image URLs are downloaded and embedded at build time, so an offline build silently produces a book with holes.</p>
+
+      <h3>The title page duplicates the cover</h3>
+      <p>Pandoc generates a title page by default. If your cover already carries the title and author and you do not want both, add <code>--epub-title-page=false</code>. Stores generally accept either; readers mostly prefer not to tap past two near-identical pages.</p>
+
+      <h3>Footnotes or tables look wrong on the device</h3>
+      <p>Pandoc's Markdown supports footnotes and pipe tables, and both convert cleanly — but very wide tables are unreadable on a 6-inch screen no matter how valid the markup is. Split wide tables, or present the data as a list. This is a reading problem, not a conversion problem, and no flag fixes it.</p>
+
+      <p>One last comparison worth making: if your source files start life as PDFs or Office documents rather than Markdown, converting them to Markdown first and then to EPUB usually beats a direct conversion, because you get to repair headings and reading order in plain text. Our <a href="/blog/markitdown-vs-pandoc-2026/">MarkItDown vs Pandoc comparison</a> covers that first step.</p>
+
+      <section class="faq" itemscope itemtype="https://schema.org/FAQPage">
+        <h2>Frequently Asked Questions</h2>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">What is the simplest command to convert Markdown to EPUB?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p><code>pandoc book.md -o book.epub</code> produces a valid EPUB 3 with a contents page built from your headings. Add a YAML metadata block for title, author, language and cover, and the result is ready to read or send to a device.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">How do I split a Markdown book into chapters?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Use one level-1 heading per chapter; Pandoc splits the EPUB into a separate internal file at each one by default. If your chapters are level-2 headings, pass <code>--split-level=2</code> instead.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">How do I add a cover image to the EPUB?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Put <code>cover-image: cover.jpg</code> in the YAML metadata block, or pass <code>--epub-cover-image=cover.jpg</code> on the command line. Pandoc recommends an image under 1000 pixels in width and height for the EPUB file itself.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Can I convert several Markdown files into one EPUB?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Yes. List the files in order on the command line — <code>pandoc metadata.yaml 01-intro.md 02-setup.md -o book.epub</code> — and Pandoc joins them into a single book with one table of contents. Zero-padded filenames keep the order correct.</p>
+            </div>
+          </div>
+        </div>
+        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <h3 itemprop="name">Do I need Pandoc, or can I convert in the browser?</h3>
+          <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <div itemprop="text">
+              <p>Pandoc gives the most control for Markdown sources, metadata and styling. For a Word, HTML or plain-text manuscript, a browser converter is faster: our free converter at converter-epub.com makes the EPUB on your own device, with no upload and no sign-up.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Make Your Next EPUB in the Browser</h2>
+        <p>Working from Word, HTML or plain text instead of Markdown? Try the free <a href="https://converter-epub.com/">EPUB converter</a> on our homepage — DOCX, HTML and TXT to EPUB, done entirely in your browser with no upload and no registration.</p>
+      </section>
+    </article>
+  </main>
+</Layout>
